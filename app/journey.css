@@ -1,0 +1,132 @@
+.atmosphere-world {
+  position: relative;
+  isolation: isolate;
+  background: #e4ebeb;
+}
+.atmosphere-environment {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.atmosphere-viewport {
+  position: sticky;
+  top: var(--masthead-height);
+  height: calc(100svh - var(--masthead-height));
+  overflow: hidden;
+}
+:is(.sky-layer, .land-layer, .ocean-layer),
+:is(.sky-layer, .land-layer, .ocean-layer) svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky-layer {
+  background: linear-gradient(153deg, #f8f2e6 3%, #e6ebea 45%, #bfd2e3 100%);
+}
+.flight-path { stroke: #3a5781; stroke-width: 1; stroke-dasharray: 3 8; opacity: .43; }
+.sky-flight { fill: #314b72; offset-rotate: auto; opacity: .8; animation: flight 37s linear -12s infinite; }
+.sky-flight-1 { opacity: .64; animation-duration: 55s; animation-delay: -41s; }
+.sky-flight-2 { opacity: .53; animation-duration: 46s; animation-delay: -25s; }
+@keyframes flight { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.cloud { position: absolute; border-radius: 50%; animation: cloud-drift 23s ease-in-out infinite alternate; }
+.cloud-near {
+  inset: 33% -16% 9% 28%;
+  background: radial-gradient(ellipse at 70% 39%, #fcfbf2bb 0%, transparent 42%), radial-gradient(ellipse at 36% 57%, #fffdf6aa 3%, transparent 56%);
+}
+.cloud-far {
+  inset: 3% 42% 55% -19%;
+  background: radial-gradient(ellipse at 41% 52%, #fffff2b9 2%, transparent 58%);
+  animation-duration: 39s;
+  animation-direction: alternate-reverse;
+}
+.cloud-bank {
+  inset: 65% 4% -13% -13%;
+  background: radial-gradient(ellipse, #fcfbf2b3 10%, transparent 65%);
+  animation-duration: 51s;
+}
+@keyframes cloud-drift { to { transform: translate(-13%, 8%); } }
+.land-layer { opacity: 0; background: linear-gradient(180deg, #dce5d2, #c0cead 52%, #94b399); }
+.ocean-layer { opacity: 0; background: linear-gradient(170deg, #478b93 0%, #216076 31%, #153b58 62%, #111f37 88%, #111827); }
+.water-rays { transform-origin: 50% 0; animation: rays 18s ease-in-out infinite alternate; }
+.water-particles { animation: cloud-drift 23s ease-in-out infinite alternate; }
+.water-current { animation: current 12s ease-in-out infinite alternate; }
+.water-fish { animation: fish-drift 27s ease-in-out infinite alternate; }
+@keyframes rays { to { transform: skewX(5deg) scaleX(.9); opacity: .72; } }
+@keyframes current { to { transform: translate(38px, 11px); } }
+@keyframes fish-drift { to { transform: translate(-170px, 24px); } }
+.atmosphere-content { position: relative; }
+.atmosphere-world .section-head { color: #203963; }
+.atmosphere-world .entry { border-color: #50618091; }
+.land-content { position: relative; }
+.sports { padding-block: clamp(44px, 8vw, 122px) clamp(70px, 11vw, 178px); color: #172f32; }
+.sports-intro { margin-bottom: clamp(25px, 4vw, 54px); }
+.sports h2 { font: 400 clamp(64px, 9.5vw, 139px)/.87 var(--serif); margin-top: 12px; }
+.sports h3 { font: 400 clamp(36px, 5vw, 68px)/1 var(--serif); }
+.sports-entry {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: clamp(22px, 8vw, 126px);
+  align-items: start;
+  border-top: 1px solid #576d62;
+  padding-block: clamp(20px, 4vw, 58px);
+}
+.sports-description p { max-width: 37ch; margin-top: 12px; }
+.football-entry { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); }
+.football-entry .sports-description { order: 2; }
+.sports-drawing { display: block; width: 100%; height: auto; border: 1px solid #73877b; }
+.rally-player { animation: player-rally 4.2s ease-in-out infinite; }
+.rally-player-away { animation-delay: -2.1s; }
+.rally-ball { transform: translate(161px, 209px); animation: ball-rally 4.2s linear infinite; }
+.pitch-player { animation: pitch-run 4.8s ease-in-out infinite alternate; }
+.pitch-ball { transform: translate(195px, 146px); animation: pitch-pass 6s ease-in-out infinite; }
+@keyframes player-rally {
+  0%, 49%, 100% { transform: none; }
+  13% { transform: translate(7px, -15px) rotate(15deg); }
+  55%, 83% { transform: translate(8px, -5px); }
+}
+@keyframes ball-rally {
+  0%, 100% { transform: translate(161px, 209px); }
+  26% { transform: translate(319px, 151px); }
+  50% { transform: translate(475px, 152px); }
+  74% { transform: translate(311px, 192px); }
+}
+@keyframes pitch-run { to { transform: translate(11px, 8px); } }
+@keyframes pitch-pass {
+  0%, 100% { transform: translate(195px, 146px); }
+  33% { transform: translate(321px, 239px); }
+  66% { transform: translate(473px, 161px); }
+}
+.tennis-discovery { margin-top: 19px; border-block: 1px solid #576d62; }
+.tennis-discovery > summary { cursor: pointer; touch-action: manipulation; min-height: 44px; padding-block: 12px; font-family: var(--mono); font-size: 13px; }
+.tennis-game { padding: 0 0 12px; }
+.tennis-game .rally-score { margin-block: 10px; min-height: 16px; }
+.game-court { display: block; width: min(100%, 290px); max-height: 34svh; background: #466f68; }
+.game-controls { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.game-controls button { border: 1px solid #576d62; padding: 5px 9px; min-width: 44px; min-height: 44px; touch-action: none; }
+.game-controls button:enabled:hover { background: #e3e5d4; }
+.game-controls button:disabled { opacity: .45; cursor: default; }
+.ocean-content { min-height: 65svh; }
+.atmosphere-world .contact { padding-top: clamp(120px, 24svh, 265px); }
+.atmosphere-world .contact:focus { outline: none; }
+.atmosphere-world .closing-drawing { opacity: .38; }
+@media (max-width: 760px) {
+  .sports-entry, .football-entry { grid-template-columns: minmax(0, 1fr); gap: 19px; }
+  .football-entry .sports-description { order: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere-world { display: grid; }
+  .atmosphere-environment, .atmosphere-viewport, .atmosphere-content { display: contents; }
+  :is(.sky-content, .land-content, .ocean-content, .sky-layer, .land-layer, .ocean-layer) {
+    position: relative;
+    grid-column: 1;
+    overflow: hidden;
+  }
+  .sky-content, .sky-layer { grid-row: 1; }
+  .land-content, .land-layer { grid-row: 2; }
+  .ocean-content, .ocean-layer { grid-row: 3; }
+  .land-layer, .ocean-layer { opacity: 1; }
+  .sky-flight-0 { offset-distance: 26%; }
+  .sky-flight-1 { offset-distance: 70%; }
+  .sky-flight-2 { offset-distance: 58%; }
+}

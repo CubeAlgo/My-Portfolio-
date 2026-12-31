@@ -6,8 +6,6 @@ import { useEffect, useRef, useState } from 'react';
 import { chapters } from '../content';
 import { Icon } from './ui-icon';
 
-const links = [...chapters, { id: 'contact', title: 'Contact' }];
-
 export function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -18,7 +16,8 @@ export function Navigation() {
   useEffect(() => {
     if (previousPath.current !== pathname) {
       previousPath.current = pathname;
-      document.getElementById('main-content')?.focus({ preventScroll: true });
+      const destination = window.location.hash === '#contact' ? 'contact' : 'main-content';
+      document.getElementById(destination)?.focus({ preventScroll: true });
     }
   }, [pathname]);
 
@@ -64,11 +63,14 @@ export function Navigation() {
         </button>
       </div>
       <nav className="navigation micro" id="portfolio-nav" aria-label="Portfolio" data-open={open} ref={nav}>
-        {links.map(({ id, title }) => (
+        {chapters.map(({ id, title }) => (
           <Link key={id} href={`/${id}`} aria-current={pathname === `/${id}` ? 'page' : undefined} onNavigate={closeMenu}>
             {title}
           </Link>
         ))}
+        {pathname === '/'
+          ? <a href="/#contact" onClick={closeMenu}>Contact</a>
+          : <Link href="/#contact" onNavigate={closeMenu}>Contact</Link>}
       </nav>
     </header>
   );
