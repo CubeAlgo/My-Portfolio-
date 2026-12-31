@@ -24,16 +24,14 @@
 .projects-page .study-links a span { text-decoration: none; }
 
 .projects-page .study {
-  --preview-paper: #eadde1;
-  --preview-ink: #723b4d;
+  --preview-paper: var(--tile); --preview-ink: var(--secondary);
   padding-block: clamp(30px, 5vw, 74px);
   border-top: 1px solid var(--chapter-rule);
   scroll-margin-top: 16px;
 }
 
-.projects-page .study#deskly { --preview-paper: #dce5f3; --preview-ink: #27479e; }
-.projects-page .study#cubing { --preview-paper: #dce9df; --preview-ink: #224e3e; }
-.projects-page .study#echo { --preview-paper: #263c61; --preview-ink: #e9edf7; }
+.projects-page .study#deskly { --preview-paper: var(--panel); --preview-ink: var(--accent); }
+.projects-page .study#cubing { --preview-paper: var(--panel-alt); --preview-ink: var(--ink); }
 
 .projects-page .study-heading { margin-bottom: clamp(20px, 3vw, 38px); }
 .projects-page .study-heading .micro { margin-bottom: 10px; color: var(--accent); }
@@ -73,7 +71,6 @@
 .projects-page .study-notes dd { margin: 5px 0 0; }
 .projects-page .study-notes ul { padding-inline-start: 1.1em; }
 .projects-page .study-notes li + li { margin-top: .35em; }
-.projects-page #echo ul { list-style: none; padding: 0; }
 
 .projects-page .demo-panel { color: var(--ink); }
 .projects-page .demo-body { display: grid; gap: 10px; padding: clamp(15px, 4%, 28px); }

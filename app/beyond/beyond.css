@@ -1,8 +1,8 @@
 .beyond-page {
-  --beyond-plum: #703b4c;
-  --beyond-rule: #a8988c;
-  --beyond-tile: #e3d8cb;
-  --beyond-panel: #202432;
+  --beyond-plum: var(--secondary);
+  --beyond-rule: var(--rule);
+  --beyond-tile: var(--tile);
+  --beyond-panel: var(--deep-panel);
 }
 
 .beyond-page .beyond-opening {
@@ -57,16 +57,16 @@
   gap: clamp(10px, 1.5vw, 22px);
   padding: clamp(12px, 2.4vw, 32px);
   background: var(--beyond-panel);
-  border: 1px solid #6c6d79;
+  border: 1px solid var(--deep-rule);
   color: var(--cream);
 }
 
 .beyond-page .beyond-gallery-exhibition li:first-child { grid-row: span 2; }
 
 .beyond-page .beyond-gallery-exhibition .beyond-photo-open {
-  border: 1px solid #a7988c;
+  border: 1px solid var(--rule);
   padding: clamp(4px, .7vw, 10px);
-  background: #e8ded3;
+  background: var(--tile);
 }
 
 .beyond-page .beyond-photo-open {
@@ -92,7 +92,7 @@
   line-height: 1;
 }
 
-.beyond-page .beyond-photo-open:is(:hover, :focus-visible)::after { background: var(--beyond-plum); color: var(--cream); }
+.beyond-page .beyond-photo-open:is(:hover, :focus-visible)::after { background: var(--beyond-plum); color: var(--paper); }
 
 .beyond-page .beyond-photo-open :is(img, svg) {
   display: block;
@@ -105,12 +105,12 @@
 .beyond-page :is(.beyond-photo-open, .beyond-lightbox-image) svg {
   background: var(--beyond-tile);
   fill: none;
-  stroke: #8d7e74;
+  stroke: var(--panel-rule);
   stroke-width: 2;
 }
 
-.beyond-page .beyond-gallery-photography li:nth-child(2) svg { background: #e8ded3; }
-.beyond-page .beyond-gallery-photography li:nth-child(3) svg { background: #ded6cd; }
+.beyond-page .beyond-gallery-photography li:nth-child(2) svg { background: var(--tile); }
+.beyond-page .beyond-gallery-photography li:nth-child(3) svg { background: var(--tile); }
 .beyond-page .beyond-photo-grid figcaption { padding-top: 9px; font-size: 14px; }
 
 @media (hover: hover) and (pointer: fine) {
@@ -133,12 +133,12 @@
   max-height: 94dvh;
   margin: auto;
   padding: clamp(12px, 2vw, 24px);
-  border: 1px solid #6c6d79;
+  border: 1px solid var(--deep-rule);
   background: var(--beyond-panel);
   color: var(--cream);
 }
 
-.beyond-page .beyond-lightbox::backdrop { background: #141622d9; }
+.beyond-page .beyond-lightbox::backdrop { background: var(--dialog-scrim); }
 .beyond-page:has(.beyond-lightbox[open]) { overscroll-behavior: contain; }
 body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
 
@@ -224,7 +224,7 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
 }
 
 .beyond-page .beyond-view-tools p { flex-basis: 100%; font-size: 13px; }
-.beyond-page .beyond-view-tools button:is(:hover, [aria-pressed='true']) { background: var(--beyond-plum); color: var(--cream); }
+.beyond-page .beyond-view-tools button:is(:hover, [aria-pressed='true']) { background: var(--beyond-plum); color: var(--paper); }
 
 .beyond-page .beyond-face-readout {
   padding-inline: 10px;
@@ -249,7 +249,7 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 13px;
-  color: #f0c4ac;
+  color: var(--deep-warm);
 }
 
 .beyond-page .beyond-turn-row {
@@ -258,7 +258,7 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
   align-items: center;
   gap: 6px;
   padding-block: 4px;
-  border-top: 1px solid #655f66;
+  border-top: 1px solid var(--deep-rule);
 }
 
 .beyond-page .beyond-turn-name { display: flex; align-items: center; gap: 8px; }
@@ -270,11 +270,11 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid #655f66;
+  border-top: 1px solid var(--deep-rule);
 }
 
 .beyond-page .beyond-cube-actions button:first-child { background: var(--cream); color: var(--beyond-panel); }
-.beyond-page .beyond-cube-actions button:first-child:hover { background: #f0c4ac; }
+.beyond-page .beyond-cube-actions button:first-child:hover { background: var(--deep-warm); }
 
 .beyond-page .beyond-tennis {
   display: grid;
@@ -287,7 +287,7 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
 .beyond-page .beyond-tennis .tennis-game {
   padding: clamp(12px, 2.8vw, 36px);
   border: 1px solid var(--beyond-rule);
-  background: #e2e4d7;
+  background: var(--panel);
 }
 
 .beyond-page .beyond-vine-edge { align-self: flex-end; opacity: .58; }
@@ -314,7 +314,7 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
   display: block;
   width: min(100%, 112px);
   margin-top: 8px;
-  color: #64765d;
+  color: var(--botanical);
   opacity: .8;
   transform-origin: left bottom;
 }

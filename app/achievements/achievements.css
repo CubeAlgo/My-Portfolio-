@@ -50,14 +50,14 @@
 
 .achievements-page .achievement-area--math {
   color: var(--cream);
-  background: #19273f;
-  --accent: #bbccfc;
+  background: var(--math-paper);
+  --accent: var(--deep-accent);
 }
 
 .achievements-page .achievement-area--other {
-  color: #233531;
-  background: #e0e8df;
-  --accent: #365a4d;
+  color: var(--ink);
+  background: var(--panel-alt);
+  --accent: var(--secondary);
 }
 
 .achievements-page .achievement-area .chapter-drawing {

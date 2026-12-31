@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { chapters } from '../content';
 import { Icon } from './ui-icon';
+import { ThemeSwitcher } from './theme-switcher';
 
 export function Navigation() {
   const pathname = usePathname();
@@ -58,6 +59,7 @@ export function Navigation() {
         <Link className="signature" href="/" aria-label="Home" aria-current={pathname === '/' ? 'page' : undefined} onNavigate={closeMenu}>
           AP <span aria-hidden="true">/</span>
         </Link>
+        <ThemeSwitcher />
         <button className="menu-toggle micro" type="button" ref={toggle} aria-expanded={open} aria-controls="portfolio-nav" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'} <Icon name={open ? 'close' : 'menu'} />
         </button>

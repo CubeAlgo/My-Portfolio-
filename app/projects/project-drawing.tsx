@@ -16,15 +16,15 @@ export function ProjectDrawing({ kind }: { kind: 'deskly' | 'alarm' }) {
   return (
     <svg className="case-art deskly-art" viewBox="0 0 560 376" role="img" aria-labelledby="deskly-plan-title">
       <title id="deskly-plan-title">Example Deskly classroom plan with a front teacher desk and four groups of student seats</title>
-      <rect x="22" y="21" width="516" height="334" rx="5" fill="#f7f3e8" stroke="currentColor" />
+      <rect x="22" y="21" width="516" height="334" rx="5" fill="var(--paper)" stroke="currentColor" />
       <path d="M22 68h516M159 68v287" stroke="currentColor" opacity=".5" />
       <text x="42" y="50" className="plan-title">Room plan</text>
       <text x="513" y="49" textAnchor="end" className="plan-label">SAMPLE CLASS</text>
       <text x="42" y="101" className="plan-label">OPTIONS</text>
       {['A', 'B', 'C', 'D', 'E'].map((option, index) => (
         <g key={option} transform={`translate(41 ${116 + index * 36})`}>
-          <rect width="99" height="27" rx="2" fill={index === 0 ? '#27479e' : '#f7f3e8'} stroke="#27479e" />
-          <text x="12" y="18" className="plan-label" fill={index === 0 ? '#fff' : 'currentColor'}>Option {option}</text>
+          <rect width="99" height="27" rx="2" fill={index === 0 ? 'var(--accent)' : 'var(--paper)'} stroke="var(--accent)" />
+          <text x="12" y="18" className="plan-label" fill={index === 0 ? 'var(--paper)' : 'currentColor'}>Option {option}</text>
         </g>
       ))}
       <rect x="287" y="86" width="123" height="29" rx="2" fill="#dbe4f3" stroke="currentColor" />
@@ -40,7 +40,7 @@ export function ProjectDrawing({ kind }: { kind: 'deskly' | 'alarm' }) {
           <rect width="136" height="76" rx="4" fill="none" stroke="currentColor" opacity=".6" />
           {seats.map((seat, index) => (
             <g key={seat} transform={`translate(${8 + (index % 2) * 62} ${8 + Math.floor(index / 2) * 32})`}>
-              <rect width="58" height="28" rx="2" fill={table === 0 && index === 0 ? '#c1d3f0' : '#e8e7e0'} />
+              <rect width="58" height="28" rx="2" fill={table === 0 && index === 0 ? 'var(--tile)' : 'var(--panel)'} />
               <text x="29" y="18" className="plan-label" textAnchor="middle">{seat}</text>
             </g>
           ))}

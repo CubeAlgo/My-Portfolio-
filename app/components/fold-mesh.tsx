@@ -11,13 +11,13 @@ const vertices = [
   [433,208,120], [242,281,165], [366,276,95], [275,326,105],
 ];
 const planes = [
-  { vertices: [0,1,2,3], color: '#f5efe0', name: 'Ivory blade', note: 'The longest face carries the diagonal from base to tip.' },
-  { vertices: [1,4,2], color: '#8496b4', name: 'Slate return', note: 'The narrow face folds back from the highest edge.' },
-  { vertices: [2,4,5,6,7], color: '#3456bd', name: 'Cobalt wing', note: 'The broad blue face tilts away from the ivory blade.' },
-  { vertices: [3,2,7,8], color: '#c4cbd7', name: 'Ivory underside', note: 'This turn leads down from the shared central crease.' },
-  { vertices: [7,6,9,8], color: '#243664', name: 'Navy base', note: 'The darkest blue face closes the lower edge.' },
-  { vertices: [10,11,12,13], color: '#bc8790', name: 'Burgundy ridge', note: 'This face crosses the main sculpture on a separate sheet.' },
-  { vertices: [13,12,14,15], color: '#763b4b', name: 'Burgundy return', note: 'The underside turns back from the raised burgundy ridge.' },
+  { vertices: [0,1,2,3], color: 'var(--fold-light)', name: 'Ivory blade', note: 'The longest face carries the diagonal from base to tip.' },
+  { vertices: [1,4,2], color: 'var(--fold-mid)', name: 'Slate return', note: 'The narrow face folds back from the highest edge.' },
+  { vertices: [2,4,5,6,7], color: 'var(--fold-blue)', name: 'Cobalt wing', note: 'The broad blue face tilts away from the ivory blade.' },
+  { vertices: [3,2,7,8], color: 'var(--fold-mid)', name: 'Ivory underside', note: 'This turn leads down from the shared central crease.' },
+  { vertices: [7,6,9,8], color: 'var(--fold-shadow)', name: 'Navy base', note: 'The darkest blue face closes the lower edge.' },
+  { vertices: [10,11,12,13], color: 'var(--fold-rose)', name: 'Burgundy ridge', note: 'This face crosses the main sculpture on a separate sheet.' },
+  { vertices: [13,12,14,15], color: 'var(--secondary)', name: 'Burgundy return', note: 'The underside turns back from the raised burgundy ridge.' },
 ];
 
 function project(pitch: number, yaw: number) {

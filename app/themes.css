@@ -1,0 +1,226 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f0e5, #141d2e);
+  --ink: light-dark(#21212b, #f2f0e9);
+  --accent: light-dark(#27479e, #bbd2ff);
+  --secondary: light-dark(#763b4b, #ffc0ca);
+  --rule: light-dark(#a7a29b, #657693);
+  --navy: light-dark(#111827, #0c1421);
+  --cream: #f5f0e9;
+  --panel: light-dark(#e4e9ef, #1b2940);
+  --panel-ink: var(--ink);
+  --panel-rule: light-dark(#8290a1, #607698);
+  --panel-alt: light-dark(#eee6d9, #202940);
+  --tile: light-dark(#e3d8cb, #2a3a53);
+  --deep-panel: light-dark(#202432, #111c30);
+  --deep-rule: light-dark(#8493a8, #6179a0);
+  --deep-accent: light-dark(#bbccfc, #c7d9ff);
+  --deep-warm: light-dark(#f0c4ac, #fbd3a6);
+  --deep-green: #b6d6c6;
+  --deep-rose: #e7bfd5;
+  --math-paper: light-dark(#19273f, #17243b);
+  --math-surface: light-dark(#233451, #243655);
+  --botanical: light-dark(#52674c, #a1c9a9);
+  --board: light-dark(#203a31, #1a3033);
+  --board-frame: light-dark(#ac8960, #7799a6);
+  --board-room: light-dark(#334d41, #253e47);
+  --chalk: #f6edd6;
+  --chalk-muted: light-dark(#b6d2b2, #b8e4ed);
+  --steel-light: light-dark(#d3dee6, #d5e8ff);
+  --steel: light-dark(#8798a6, #7d9abc);
+  --steel-dark: light-dark(#394b59, #2e4564);
+  --sky-high: light-dark(#f8f2e6, #131d35);
+  --sky-middle: light-dark(#e6ebea, #1d3153);
+  --sky-low: light-dark(#bfd2e3, #354d72);
+  --cloud: light-dark(#fcfbf2, #486084);
+  --flight-path: light-dark(#3a5781, #a6c1eb);
+  --plane-body: light-dark(#36536e, #a8bedf);
+  --plane-wing: light-dark(#69879b, #748bb5);
+  --plane-trim: light-dark(#cad8df, #d4e5fd);
+  --land-high: light-dark(#dce5d2, #293c55);
+  --land-low: light-dark(#94b399, #1c3038);
+  --hill-far: light-dark(#c6d0ae, #354c5c);
+  --hill-middle: light-dark(#b3c39f, #293e50);
+  --hill-near: light-dark(#9eb99b, #25383c);
+  --airport-metal: light-dark(#a4b2aa, #4a6379);
+  --airport-roof: light-dark(#e1e3d3, #687694);
+  --airport-window: light-dark(#637f83, #f7d38c);
+  --airport-light: light-dark(#faf0cf, #ffe3a2);
+  --airport-road: light-dark(#8d9f96, #455369);
+  --airport-line: light-dark(#f4eddd, #cbd9ef);
+  --court: light-dark(#547d86, #34466d);
+  --court-edge: light-dark(#637f73, #354f4a);
+  --court-line: light-dark(#ededd6, #d3dff1);
+  --court-ball: #f3f49b;
+  --water-high: light-dark(#478b93, #244b66);
+  --water-middle: light-dark(#216076, #183655);
+  --water-low: light-dark(#153b58, #142a47);
+  --water-depth: light-dark(#111f37, #101e34);
+  --water-light: #b8dbdb;
+  --fish-body: #b9e8e5;
+  --fish-fin: #8ecfcf;
+  --fish-eye: #1d4459;
+  --fold-light: #faf8ef;
+  --fold-mid: #a8b8d7;
+  --fold-shadow: #22366a;
+  --fold-blue: light-dark(#4368d6, #638bd7);
+  --fold-rose: light-dark(#9f5366, #c07891);
+}
+
+:root[data-theme='daylight'], :root[data-theme='clay'] { color-scheme: light; }
+:root[data-theme='night'] { color-scheme: dark; }
+
+:root[data-theme='chalkboard'] {
+  color-scheme: dark;
+  --paper: #172c26;
+  --ink: #f2eedc;
+  --accent: #c6e7c7;
+  --secondary: #f1dca7;
+  --rule: #6d8d7d;
+  --navy: #0f201a;
+  --panel: #21382d;
+  --panel-rule: #7b9b84;
+  --panel-alt: #253d32;
+  --tile: #304c3f;
+  --deep-panel: #15291f;
+  --deep-rule: #7d9b84;
+  --deep-accent: #d3efcb;
+  --deep-warm: #f3d9a8;
+  --math-paper: #162e26;
+  --math-surface: #284337;
+  --botanical: #aed0aa;
+  --board: #183126;
+  --board-frame: #a4bb96;
+  --board-room: #294137;
+  --chalk-muted: #c6e1ba;
+  --steel-light: #dce3cc;
+  --steel: #819e89;
+  --steel-dark: #3c574a;
+  --sky-high: #19332c;
+  --sky-middle: #28473f;
+  --sky-low: #335a4c;
+  --cloud: #708772;
+  --flight-path: #d0ddc4;
+  --plane-body: #e0e5cc;
+  --plane-wing: #94ae97;
+  --plane-trim: #f7efd3;
+  --land-high: #344e40;
+  --land-low: #263d32;
+  --hill-far: #42584a;
+  --hill-middle: #394e40;
+  --hill-near: #304b3d;
+  --airport-metal: #758b75;
+  --airport-roof: #a6b69b;
+  --airport-window: #4d6452;
+  --airport-road: #657d6d;
+  --airport-line: #ece9d2;
+  --court: #245049;
+  --court-edge: #345948;
+  --court-line: #eee9d3;
+  --water-high: #345e55;
+  --water-middle: #274e49;
+  --water-low: #1c3833;
+  --water-depth: #152f29;
+  --fold-mid: #a1baa7;
+  --fold-shadow: #264339;
+  --fold-blue: #609482;
+  --fold-rose: #b08569;
+}
+
+:root[data-theme='clay'] {
+  --paper: #fae9db;
+  --ink: #39221f;
+  --accent: #852d20;
+  --secondary: #7d3035;
+  --rule: #a47266;
+  --navy: #3e2525;
+  --panel: #f0d7c6;
+  --panel-rule: #a26d61;
+  --panel-alt: #f4dfcf;
+  --tile: #ead0bc;
+  --deep-panel: #583730;
+  --deep-rule: #ba8c7d;
+  --deep-accent: #ffd5ae;
+  --deep-warm: #ffd9bf;
+  --deep-green: #f4d0b1;
+  --deep-rose: #ffc2c4;
+  --math-paper: #492d2d;
+  --math-surface: #603b37;
+  --botanical: #5e653f;
+  --board: #52362b;
+  --board-frame: #bb8364;
+  --board-room: #79513d;
+  --chalk-muted: #ffd3b1;
+  --steel-light: #f0ccb5;
+  --steel: #bb9381;
+  --steel-dark: #6d4a44;
+  --sky-high: #faebdc;
+  --sky-middle: #efd3c1;
+  --sky-low: #dfab96;
+  --cloud: #fff3e4;
+  --flight-path: #904833;
+  --plane-body: #884936;
+  --plane-wing: #b86c54;
+  --plane-trim: #f7dfca;
+  --land-high: #ead2ae;
+  --land-low: #c68769;
+  --hill-far: #e1bc99;
+  --hill-middle: #d8aa83;
+  --hill-near: #bf896d;
+  --airport-metal: #be937b;
+  --airport-roof: #e8c5a6;
+  --airport-window: #8a6259;
+  --airport-road: #99766b;
+  --airport-line: #fff3dd;
+  --court: #ac5639;
+  --court-edge: #874637;
+  --court-line: #fff3e1;
+  --water-high: #785354;
+  --water-middle: #654145;
+  --water-low: #4e3337;
+  --water-depth: #3f272c;
+  --water-light: #dec1bb;
+  --fish-body: #ffdbc4;
+  --fish-fin: #d69e88;
+  --fish-eye: #663a35;
+  --fold-mid: #dcbca5;
+  --fold-shadow: #6f443b;
+  --fold-blue: #a85f4b;
+  --fold-rose: #974d59;
+}
+
+:root {
+  --field-shadow: color-mix(in srgb, var(--land-low), var(--navy) 38%);
+  --cloud-near: color-mix(in srgb, var(--cloud) 72%, transparent);
+  --index-high: color-mix(in srgb, var(--sky-high) 91%, transparent);
+  --index-low: color-mix(in srgb, var(--sky-middle) 88%, transparent);
+  --water-backing: color-mix(in srgb, var(--water-low) 70%, transparent);
+  --water-depth-backing: color-mix(in srgb, var(--water-depth) 85%, transparent);
+  --hover-wash: color-mix(in srgb, var(--paper) 34%, transparent);
+  --dialog-scrim: color-mix(in srgb, var(--navy) 85%, transparent);
+}
+
+.theme-picker { display: flex; align-items: center; gap: 7px; color: var(--ink); }
+.theme-picker select {
+  min-height: 44px;
+  max-width: 128px;
+  padding-inline: 5px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0;
+}
+.theme-picker select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .masthead .navigation { gap: clamp(7px, 1.35vw, 15px); }
+  .theme-picker > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 760px) {
+  .theme-picker { margin-left: auto; margin-right: 14px; }
+  .theme-picker > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .theme-picker select { min-width: 98px; }
+}

@@ -3,7 +3,7 @@
 }
 
 .experience-page .experience-archive {
-  --archive-accent: #763b4b;
+  --archive-accent: var(--secondary);
   display: grid;
   grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr);
   gap: clamp(18px, 5vw, 74px);
@@ -72,8 +72,8 @@
   min-width: 0;
   margin-top: 12px;
   padding-top: clamp(14px, 3vw, 36px);
-  background: #334d41;
-  color: #f6edd6;
+  background: var(--board-room);
+  color: var(--chalk);
 }
 
 .classroom-board {
@@ -83,8 +83,8 @@
   align-items: center;
   margin-inline: clamp(10px, 4vw, 45px);
   padding: clamp(14px, 3vw, 30px);
-  border: clamp(5px, .7vw, 9px) solid #ac8960;
-  background: #203a31;
+  border: clamp(5px, .7vw, 9px) solid var(--board-frame);
+  background: var(--board);
   box-shadow: inset 0 0 0 2px #172c25, 0 4px 0 #c09c71;
 }
 
@@ -94,7 +94,7 @@
 
 .classroom-board p { max-width: 60ch; }
 .classroom-board p + p { margin-top: 10px; }
-.classroom-problem-label { margin-top: 10px; color: #b6d2b2; }
+.classroom-problem-label { margin-top: 10px; color: var(--chalk-muted); }
 
 .classroom-diagram {
   width: min(100%, 480px);
@@ -144,12 +144,12 @@
   background:
     repeating-linear-gradient(90deg, transparent 0 49px, #94a9bb16 49px 50px),
     repeating-linear-gradient(0deg, transparent 0 49px, #94a9bb16 49px 50px),
-    radial-gradient(ellipse at 50% 40%, #4b5e72, #19273f 72%);
-  color: #f1f3f5;
+    radial-gradient(ellipse at 50% 40%, var(--steel-dark), var(--math-paper) 72%);
+  color: var(--cream);
 }
 
 .vault-trigger::-webkit-details-marker { display: none; }
-.vault-trigger:focus-visible { outline: 2px solid #f1f3f5; outline-offset: -6px; }
+.vault-trigger:focus-visible { outline: 2px solid var(--cream); outline-offset: -6px; }
 
 .vault-action {
   display: grid;
@@ -157,11 +157,11 @@
   min-height: 44px;
   min-width: 144px;
   padding-inline: 16px;
-  border: 1px solid #aebac7;
-  background: #19273f;
+  border: 1px solid var(--steel-light);
+  background: var(--math-paper);
 }
 
-.vault-trigger:is(:hover, :focus-visible) .vault-action { background: #314462; }
+.vault-trigger:is(:hover, :focus-visible) .vault-action { background: var(--math-surface); }
 .vault-close-label,
 .vault-disclosure[open] .vault-open-label { display: none; }
 .vault-disclosure[open] .vault-close-label { display: inline; }
@@ -187,14 +187,14 @@
 .safe-frame {
   width: 79%;
   border-radius: 50%;
-  border: clamp(3px, .7vw, 8px) solid #516777;
-  box-shadow: inset 0 0 0 2px #b1bdc8, 0 0 0 1px #b1bdc8, 0 9px 24px #121c2a;
+  border: clamp(3px, .7vw, 8px) solid var(--steel-dark);
+  box-shadow: inset 0 0 0 2px var(--steel-light), 0 0 0 1px var(--steel-light), 0 9px 24px #121c2a;
 }
 
 .safe-chamber {
   width: 77%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 58% 38%, #576a7a, #263646 61%, #121b29 79%);
+  background: radial-gradient(ellipse at 58% 38%, var(--steel-dark), #263646 61%, #121b29 79%);
   box-shadow: inset 8px 10px 24px #101924;
 }
 
@@ -211,7 +211,7 @@
   transform: translateZ(-12px) rotateY(180deg);
   border-radius: 50%;
   background: linear-gradient(105deg, #293d4d, #627686 45%, #374959);
-  border: 5px solid #a1aeb8;
+  border: 5px solid var(--steel-light);
 }
 
 .safe-door-edge, .safe-face { backface-visibility: hidden; }
@@ -246,7 +246,7 @@
   padding: clamp(16px, 3.5vw, 42px);
   border: 1px solid var(--rule);
   border-top: 0;
-  background: #ece5d9;
+  background: var(--panel-alt);
 }
 
 .vault-contents p { margin-top: 8px; }
@@ -277,7 +277,7 @@
 
 .chalk-note {
   padding: 10px 0;
-  color: #d3e2be;
+  color: var(--chalk-muted);
   font: clamp(20px, 3vw, 29px)/1.2 var(--serif);
 }
 .chalk-note span { display: block; margin-top: 6px; font: 12px/1.35 var(--mono); }
@@ -286,7 +286,7 @@
 .vault-exhibit figcaption { display: grid; gap: 4px; }
 .vault-exhibit figcaption .micro { font-size: 10px; }
 .vault-contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 34px; margin-top: 24px; }
-.vault-contributions section { padding-block-start: 15px; border-top: 1px solid #738798; }
+.vault-contributions section { padding-block-start: 15px; border-top: 1px solid var(--panel-rule); }
 .vault-contributions p { margin-block: 8px; }
 @media (max-width: 720px) {
   .classroom-board, .vault-contributions { grid-template-columns: minmax(0, 1fr); }
