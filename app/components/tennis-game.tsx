@@ -93,6 +93,40 @@ export function TennisGame() {
     held.current.set(event.pointerId, direction);
   }
 
+  function nudge(direction: number) {
+    const next = {
+      ...frame.current,
+      paddle: clamp(frame.current.paddle + direction * 14, paddleHalf + 7, 393 - paddleHalf),
+    };
+    frame.current = next;
+    setView(next);
+  }
+
+  function movementButton(direction: number) {
+    const hold = direction < 0 ? 'move-left' : 'move-right';
+
+    return (
+      <button type="button" aria-label={direction < 0 ? 'Move left' : 'Move right'} disabled={phase !== 'playing'}
+        onPointerDown={(event) => press(event, direction)}
+        onLostPointerCapture={(event) => held.current.delete(event.pointerId)}
+        onKeyDown={(event) => {
+          if (event.key !== ' ' && event.key !== 'Enter') return;
+          event.preventDefault();
+          if (!event.repeat) nudge(direction);
+          held.current.set(hold, direction);
+        }}
+        onKeyUp={(event) => {
+          if (event.key !== ' ' && event.key !== 'Enter') return;
+          event.preventDefault();
+          held.current.delete(hold);
+        }}
+        onBlur={() => held.current.delete(hold)}
+        onClick={(event) => { if (event.detail === 0) nudge(direction); }}>
+        {direction < 0 ? '←' : '→'}
+      </button>
+    );
+  }
+
   return (
     <div className="tennis-game" ref={game} tabIndex={0} role="group" aria-label="Tennis rally game"
       aria-describedby="tennis-help" onKeyDown={(event) => keyboard(event, true)} onKeyUp={(event) => keyboard(event, false)}
@@ -113,16 +147,14 @@ export function TennisGame() {
         <circle data-ball cx={view.x} cy={view.y} r="6" fill="#e7f477" />
       </svg>
       <div className="game-controls micro">
-        <button type="button" aria-label="Move left" disabled={phase !== 'playing'}
-          onPointerDown={(event) => press(event, -1)} onLostPointerCapture={(event) => held.current.delete(event.pointerId)}>←</button>
+        {movementButton(-1)}
         {phase === 'ready' ? <button type="button" onClick={() => start(true)}>Start rally</button> : (
           <>
             {phase === 'paused' && <button type="button" onClick={() => start(false)}>Resume</button>}
             <button type="button" onClick={() => start(true)}>Restart</button>
           </>
         )}
-        <button type="button" aria-label="Move right" disabled={phase !== 'playing'}
-          onPointerDown={(event) => press(event, 1)} onLostPointerCapture={(event) => held.current.delete(event.pointerId)}>→</button>
+        {movementButton(1)}
       </div>
     </div>
   );

@@ -28,7 +28,7 @@ export function AlarmDemo() {
   }, []);
 
   useEffect(() => {
-    if (phase !== 'ready') statusElement.current?.focus();
+    if (phase !== 'ready' && phase !== 'ringing') statusElement.current?.focus();
   }, [phase]);
 
   function newRound() {
