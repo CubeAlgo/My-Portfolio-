@@ -6,8 +6,6 @@ import { useEffect, useRef, useState } from 'react';
 import { chapters } from '../content';
 import { Icon } from './ui-icon';
 
-const links = [...chapters, { id: 'contact', title: 'Contact' }];
-
 export function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -65,13 +63,14 @@ export function Navigation() {
         </button>
       </div>
       <nav className="navigation micro" id="portfolio-nav" aria-label="Portfolio" data-open={open} ref={nav}>
-        {links.map(({ id, title }) => (
-          <Link key={id} href={id === 'contact' ? '/#contact' : `/${id}`} aria-current={pathname === `/${id}` ? 'page' : undefined} onClick={() => {
-            if (id === 'contact' && pathname === '/') closeMenu();
-          }} onNavigate={closeMenu}>
+        {chapters.map(({ id, title }) => (
+          <Link key={id} href={`/${id}`} aria-current={pathname === `/${id}` ? 'page' : undefined} onNavigate={closeMenu}>
             {title}
           </Link>
         ))}
+        {pathname === '/'
+          ? <a href="/#contact" onClick={closeMenu}>Contact</a>
+          : <Link href="/#contact" onNavigate={closeMenu}>Contact</Link>}
       </nav>
     </header>
   );
