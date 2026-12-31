@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { ChapterOpening } from '../components/chapter-opening';
+import { Classroom } from './classroom';
+import { ProblemVault } from './problem-vault';
 import './experience.css';
 
 export const metadata: Metadata = {
   title: 'Experience',
-  description: 'Mathematics teaching, contest problem setting, school club leadership and varsity tennis.',
+  description: 'Mathematics teaching, original contest problems, school club leadership, and varsity tennis.',
 };
 
 const archive = [
@@ -16,15 +18,15 @@ const archive = [
         id: 'leading-aces',
         title: 'Leading Aces Academy',
         role: 'Mathematics Instructor',
-        period: <><time dateTime="2026-06">Jun 2026</time>–present</>,
-        description: 'I teach MCM 45, typically in classes of 8–15 students, and occasionally substitute for ME15 and ME25.',
+        period: <><time dateTime="2026-06">June 2026</time>–present</>,
+        description: 'I teach MCM 45, a mock AIME class of 8–15 students. I sometimes lead homework classes or substitute for ME15 and ME25. Each week I check course materials for mathematical correctness. In class, I start with a direct approach, then show a more elegant method and discuss why it works.',
       },
       {
         id: 'ocmc',
         title: 'Ontario Competitive Mathematics Committee',
         role: 'Problem Setter',
         period: <><time dateTime="2026-09">Sep 2026</time>–present</>,
-        description: 'I work with eight other setters to develop original problems for OMC and OIME. I review proposed solutions and take part in contest decisions.',
+        description: 'I work with eight other setters to write original OMC and OIME problems for about 300 students across Ontario schools. I review solutions and consider each problem’s difficulty, placement, and accessibility. I also contribute alternate solutions and help improve the contest structure.',
       },
     ],
   },
@@ -37,13 +39,13 @@ const archive = [
         title: 'School Mathematics Club',
         role: 'Co-head',
         period: 'Member since grade 9 · Co-head since the start of grade 12',
-        description: 'I’m one of five co-heads in a club of about 60 members. We run weekly problem-solving activities and help members prepare for COMC, CSMC, CIMC, AP Calculus and AP Statistics.',
+        description: 'I’m one of five co-heads in a club of about 60 members. We run weekly problems and activities, prepare for CIMC, CSMC, and COMC, and discuss olympiad problems. We also run team contests inspired by HMMT Guts.',
       },
       {
         id: 'badminton',
         title: 'School Badminton Club',
         role: 'Co-head',
-        description: 'I ran weekly sessions with another co-head and helped organize a doubles tournament, handling registrations, pairings, schedules and scores.',
+        description: 'I help run Friday sessions and share schedule updates. For the school doubles tournament, I help manage registration, pairings, the schedule, and scores.',
       },
     ],
   },
@@ -79,7 +81,7 @@ export default function ExperiencePage() {
           <h2 id={id + '-title'}>{title}</h2>
           <div className="archive-entries">
             {entries.map((entry) => (
-              <section className="archive-entry" key={entry.id} aria-labelledby={entry.id + '-title'}>
+              <section className="archive-entry" id={entry.id} key={entry.id} aria-labelledby={entry.id + '-title'}>
                 <div className="archive-role">
                   <p className="micro">{entry.role}</p>
                   <h3 id={entry.id + '-title'}>{entry.title}</h3>
@@ -90,9 +92,12 @@ export default function ExperiencePage() {
                 </svg>
                 {'period' in entry && <p className="archive-period">{entry.period}</p>}
                 <p className="archive-description">{entry.description}</p>
+                {entry.id === 'leading-aces' && <a className="experience-link archive-vault-link" href="#classroom-title">Visit the classroom <span aria-hidden="true">↓</span></a>}
+                {entry.id === 'ocmc' && <a className="experience-link archive-vault-link" href="#problem-vault">Explore the Problem Vault <span aria-hidden="true">↓</span></a>}
               </section>
             ))}
           </div>
+          {id === 'teaching' && <><Classroom /><ProblemVault /></>}
         </section>
       ))}
     </article>

@@ -53,3 +53,241 @@
   .experience-page .experience-archive { grid-template-columns: minmax(0, 1fr); }
   .experience-page .experience-archive h2 { max-width: none; }
 }
+
+.experience-page .experience-link {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.experience-page .experience-link:hover { text-decoration-thickness: 2px; }
+
+.experience-page .archive-vault-link {
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: var(--archive-accent);
+}
+
+.experience-classroom {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 12px;
+  padding-top: clamp(14px, 3vw, 36px);
+  background: #334d41;
+  color: #f6edd6;
+}
+
+.classroom-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  gap: 12px clamp(18px, 4vw, 70px);
+  align-items: center;
+  margin-inline: clamp(10px, 4vw, 45px);
+  padding: clamp(14px, 3vw, 30px);
+  border: clamp(5px, .7vw, 9px) solid #ac8960;
+  background: #203a31;
+  box-shadow: inset 0 0 0 2px #172c25, 0 4px 0 #c09c71;
+}
+
+.classroom-board h3 {
+  font: 400 clamp(34px, 4.5vw, 56px)/1 var(--serif);
+}
+
+.classroom-board p { max-width: 60ch; }
+.classroom-board p + p { margin-top: 10px; }
+.classroom-problem-label { margin-top: 10px; color: #b6d2b2; }
+
+.classroom-diagram {
+  width: min(100%, 480px);
+  justify-self: center;
+  margin-block: 12px;
+}
+
+.classroom-diagram svg, .classroom-floor { display: block; width: 100%; }
+.classroom-diagram svg { font-family: var(--mono); }
+
+.classroom-credit {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid #6b8979;
+  font-size: .85rem;
+}
+
+.classroom-floor { margin-top: 18px; }
+
+.classroom-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-inline: clamp(14px, 4vw, 45px);
+  font-size: .85rem;
+}
+
+.experience-vault {
+  grid-column: 1 / -1;
+  padding-top: clamp(20px, 3.5vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+
+.experience-page .experience-vault h2 { max-width: none; }
+
+.vault-disclosure { margin-top: clamp(14px, 2.5vw, 26px); }
+
+.vault-trigger {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  overflow: clip;
+  padding: clamp(16px, 3vw, 36px);
+  list-style: none;
+  cursor: pointer;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 49px, #94a9bb16 49px 50px),
+    repeating-linear-gradient(0deg, transparent 0 49px, #94a9bb16 49px 50px),
+    radial-gradient(ellipse at 50% 40%, #4b5e72, #19273f 72%);
+  color: #f1f3f5;
+}
+
+.vault-trigger::-webkit-details-marker { display: none; }
+.vault-trigger:focus-visible { outline: 2px solid #f1f3f5; outline-offset: -6px; }
+
+.vault-action {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 144px;
+  padding-inline: 16px;
+  border: 1px solid #aebac7;
+  background: #19273f;
+}
+
+.vault-trigger:is(:hover, :focus-visible) .vault-action { background: #314462; }
+.vault-close-label,
+.vault-disclosure[open] .vault-open-label { display: none; }
+.vault-disclosure[open] .vault-close-label { display: inline; }
+
+.safe-stage {
+  position: relative;
+  width: min(100%, 512px);
+  margin-bottom: 12px;
+  aspect-ratio: 1.17;
+  perspective: 1200px;
+}
+
+.safe-frame,
+.safe-chamber,
+.safe-door {
+  position: absolute;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.safe-frame {
+  width: 79%;
+  border-radius: 50%;
+  border: clamp(3px, .7vw, 8px) solid #516777;
+  box-shadow: inset 0 0 0 2px #b1bdc8, 0 0 0 1px #b1bdc8, 0 9px 24px #121c2a;
+}
+
+.safe-chamber {
+  width: 77%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 58% 38%, #576a7a, #263646 61%, #121b29 79%);
+  box-shadow: inset 8px 10px 24px #101924;
+}
+
+.safe-door {
+  width: 83%;
+  transform-origin: 88% 50%;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(.45, .05, .24, 1);
+}
+
+.safe-door-edge {
+  position: absolute;
+  inset: 8%;
+  transform: translateZ(-12px) rotateY(180deg);
+  border-radius: 50%;
+  background: linear-gradient(105deg, #293d4d, #627686 45%, #374959);
+  border: 5px solid #a1aeb8;
+}
+
+.safe-door-edge, .safe-face { backface-visibility: hidden; }
+.safe-face { position: absolute; inset: 0; width: 100%; }
+
+.safe-hinge {
+  position: absolute;
+  left: 79%;
+  width: 11%;
+  height: 7%;
+  border: 1px solid #2a3847;
+  border-radius: 3px;
+  background: linear-gradient(#acb8c2, #586b7a 25%, #8193a2 40%, #354655 80%);
+  box-shadow: 1px 3px 4px #121b2980;
+}
+
+.safe-hinge--upper { top: 28%; }
+.safe-hinge--lower { bottom: 28%; }
+
+.safe-wheel {
+  transform-origin: 180px 180px;
+  transition: transform 430ms ease-in-out 950ms;
+}
+
+.safe-bolt { transition: transform 300ms ease-in-out 650ms; }
+
+.vault-disclosure[open] .safe-wheel { transform: rotate(105deg); transition-delay: 0ms; }
+.vault-disclosure[open] .safe-bolt { transform: translateX(-51px); transition-delay: 430ms; }
+.vault-disclosure[open] .safe-door { transform: rotateY(98deg); transition-delay: 730ms; }
+
+.vault-contents {
+  padding: clamp(16px, 3.5vw, 42px);
+  border: 1px solid var(--rule);
+  border-top: 0;
+  background: #ece5d9;
+}
+
+.vault-contents p { margin-top: 8px; }
+
+.vault-exhibits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: clamp(8px, 1.8vw, 20px);
+  padding: 0;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.vault-exhibit {
+  display: grid;
+  place-items: end start;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid #9a8b80;
+  background: var(--paper);
+  color: var(--archive-accent);
+  font: .85rem/1.35 var(--mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safe-door, .safe-wheel, .safe-bolt { transition: none; }
+}
+
+.chalk-note {
+  padding: 10px 0;
+  color: #d3e2be;
+  font: clamp(20px, 3vw, 29px)/1.2 var(--serif);
+}
+.chalk-note span { display: block; margin-top: 6px; font: 12px/1.35 var(--mono); }
+.vault-exhibit figure { width: 100%; }
+.vault-exhibit svg { display: block; width: min(100%, 145px); margin-inline: auto; opacity: .7; }
+.vault-exhibit figcaption { display: grid; gap: 4px; }
+.vault-exhibit figcaption .micro { font-size: 10px; }
+.vault-contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 34px; margin-top: 24px; }
+.vault-contributions section { padding-block-start: 15px; border-top: 1px solid #738798; }
+.vault-contributions p { margin-block: 8px; }
+@media (max-width: 720px) {
+  .classroom-board, .vault-contributions { grid-template-columns: minmax(0, 1fr); }
+}

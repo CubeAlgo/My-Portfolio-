@@ -134,7 +134,7 @@ export function TennisGame() {
   }
 
   return (
-    <div className="tennis-game" ref={game} tabIndex={0} role="group" aria-label="Tennis rally game"
+    <div className="tennis-game" ref={game} tabIndex={0} role="group" aria-label="Tennis rally game" data-scroll-interactive
       aria-describedby="tennis-help" onKeyDown={(event) => keyboard(event, true)} onKeyUp={(event) => keyboard(event, false)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {

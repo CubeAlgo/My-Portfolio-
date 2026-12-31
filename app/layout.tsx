@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import './globals.css';
 import { Footer } from './components/contact';
 import { Navigation } from './components/navigation';
+import { RouteContinuity } from './components/route-continuity';
 import { portfolio } from './content';
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link micro" href="#main-content">Skip to content</a>
         <Navigation />
         {children}
+        <RouteContinuity />
         <Footer />
       </body>
     </html>

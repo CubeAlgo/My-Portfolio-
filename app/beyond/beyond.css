@@ -49,7 +49,25 @@
   list-style: none;
 }
 
-.beyond-page .beyond-photo-frames { grid-template-columns: minmax(0, 1.5fr) minmax(0, .75fr) minmax(0, 1fr); }
+.beyond-page .beyond-gallery-photography { grid-template-columns: minmax(0, 1.5fr) minmax(0, .75fr) minmax(0, 1.25fr); }
+.beyond-page .beyond-photo-grid figure { position: relative; }
+
+.beyond-page .beyond-gallery-exhibition {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.5vw, 22px);
+  padding: clamp(12px, 2.4vw, 32px);
+  background: var(--beyond-panel);
+  border: 1px solid #6c6d79;
+  color: var(--cream);
+}
+
+.beyond-page .beyond-gallery-exhibition li:first-child { grid-row: span 2; }
+
+.beyond-page .beyond-gallery-exhibition .beyond-photo-open {
+  border: 1px solid #a7988c;
+  padding: clamp(4px, .7vw, 10px);
+  background: #e8ded3;
+}
 
 .beyond-page .beyond-photo-open {
   position: relative;
@@ -62,8 +80,7 @@
 
 .beyond-page .beyond-photo-open::after {
   position: absolute;
-  right: 9px;
-  bottom: 9px;
+  inset: 9px 9px auto auto;
   display: grid;
   place-items: center;
   width: 32px;
@@ -92,9 +109,23 @@
   stroke-width: 2;
 }
 
-.beyond-page .beyond-photo-frames li:nth-child(2) svg { background: #e8ded3; }
-.beyond-page .beyond-photo-frames li:nth-child(3) svg { background: #ded6cd; }
+.beyond-page .beyond-gallery-photography li:nth-child(2) svg { background: #e8ded3; }
+.beyond-page .beyond-gallery-photography li:nth-child(3) svg { background: #ded6cd; }
 .beyond-page .beyond-photo-grid figcaption { padding-top: 9px; font-size: 14px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .beyond-page .beyond-photo-grid figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 8px 10px;
+    background: var(--beyond-panel);
+    color: var(--cream);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .beyond-page .beyond-photo-grid figure:is(:hover, :focus-within) figcaption { opacity: 1; }
+}
 
 .beyond-page .beyond-lightbox {
   width: min(94vw, 960px);
@@ -173,10 +204,15 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
   place-items: center;
   padding: clamp(14px, 4vw, 44px);
   background: radial-gradient(circle, #806a5f55 .8px, transparent 1px) 50% 50% / 15px 15px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
+.beyond-page .beyond-cube-stage[data-dragging='true'] { cursor: grabbing; }
+.beyond-page .beyond-cube-stage:focus-visible { outline: 2px solid var(--beyond-plum); outline-offset: -3px; }
 .beyond-page .beyond-cube-stage svg { display: block; width: min(100%, 390px); }
-.beyond-page .beyond-cube-stage text { font: 11px var(--mono); }
+.beyond-page .beyond-cube-stage text { font: 12px var(--mono); }
 
 .beyond-page .beyond-view-tools {
   display: flex;
@@ -187,6 +223,7 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
   background: #eee6d9;
 }
 
+.beyond-page .beyond-view-tools p { flex-basis: 100%; font-size: 13px; }
 .beyond-page .beyond-view-tools button:is(:hover, [aria-pressed='true']) { background: var(--beyond-plum); color: var(--cream); }
 
 .beyond-page .beyond-face-readout {
@@ -239,11 +276,27 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
 .beyond-page .beyond-cube-actions button:first-child { background: var(--cream); color: var(--beyond-panel); }
 .beyond-page .beyond-cube-actions button:first-child:hover { background: #f0c4ac; }
 
+.beyond-page .beyond-tennis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(16px, 4vw, 55px);
+}
+
+.beyond-page .beyond-tennis .beyond-section-head { margin: 0; }
+.beyond-page .beyond-tennis .tennis-game {
+  padding: clamp(12px, 2.8vw, 36px);
+  border: 1px solid var(--beyond-rule);
+  background: #e2e4d7;
+}
+
+.beyond-page .beyond-vine-edge { align-self: flex-end; opacity: .58; }
+
 .beyond-page .beyond-interests { padding-bottom: 0; border-bottom: 0; }
 
 .beyond-page .beyond-interests ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 0;
   border-bottom: 1px solid var(--beyond-rule);
   list-style: none;
@@ -257,6 +310,20 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
 .beyond-page .beyond-interests h3 { margin-bottom: 8px; }
 .beyond-page .beyond-interests p { max-width: 32ch; }
 
+.beyond-page .beyond-vine {
+  display: block;
+  width: min(100%, 112px);
+  margin-top: 8px;
+  color: #64765d;
+  opacity: .8;
+  transform-origin: left bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beyond-page .beyond-vine { transition: transform 450ms ease-out; }
+  .beyond-page li:hover .beyond-vine { transform: rotate(-4deg); }
+}
+
 @media (max-width: 760px) {
   .beyond-page .beyond-opening { grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); gap: 10px; }
   .beyond-page .beyond-opening h1 { font-size: clamp(56px, 11vw, 100px); }
@@ -267,9 +334,12 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .beyond-page .beyond-opening { grid-template-columns: minmax(0, 1fr); }
   .beyond-page .beyond-aperture { max-width: 330px; justify-self: center; }
-  .beyond-page .beyond-photo-grid,
+  .beyond-page .beyond-tennis { grid-template-columns: minmax(0, 1fr); }
+  .beyond-page .beyond-gallery-photography,
+  .beyond-page .beyond-gallery-exhibition,
   .beyond-page .beyond-interests ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .beyond-page .beyond-photo-frames li:first-child { grid-column: 1 / -1; }
+  .beyond-page .beyond-gallery-photography li:first-child,
+  .beyond-page .beyond-gallery-exhibition li:first-child { grid-column: 1 / -1; grid-row: auto; }
   .beyond-page .beyond-lightbox-image { height: min(57dvh, 460px); }
 }
 

@@ -51,82 +51,60 @@
 .water-rays { transform-origin: 50% 0; animation: rays 18s ease-in-out infinite alternate; }
 .water-particles { animation: cloud-drift 23s ease-in-out infinite alternate; }
 .water-current { animation: current 12s ease-in-out infinite alternate; }
-.water-fish { animation: fish-drift 27s ease-in-out infinite alternate; }
+.water-fish { transform-box: view-box; animation: fish-swim 29s -7s linear infinite; }
+.water-fish-far { animation-duration: 41s; animation-delay: -13s; }
 @keyframes rays { to { transform: skewX(5deg) scaleX(.9); opacity: .72; } }
 @keyframes current { to { transform: translate(38px, 11px); } }
-@keyframes fish-drift { to { transform: translate(-170px, 24px); } }
+@keyframes fish-swim {
+  from { transform: translate(-68%, 0); }
+  to { transform: translate(68%, -5%); }
+}
 .atmosphere-content { position: relative; }
 .atmosphere-world .section-head { color: #203963; }
 .atmosphere-world .entry { border-color: #50618091; }
 .land-content { position: relative; }
-.sports { padding-block: clamp(44px, 8vw, 122px) clamp(70px, 11vw, 178px); color: #172f32; }
-.sports-intro { margin-bottom: clamp(25px, 4vw, 54px); }
-.sports h2 { font: 400 clamp(64px, 9.5vw, 139px)/.87 var(--serif); margin-top: 12px; }
-.sports h3 { font: 400 clamp(36px, 5vw, 68px)/1 var(--serif); }
-.sports-entry {
-  display: grid;
-  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
-  gap: clamp(22px, 8vw, 126px);
-  align-items: start;
-  border-top: 1px solid #576d62;
-  padding-block: clamp(20px, 4vw, 58px);
+.airport-clearing {
+  display: flex;
+  align-items: flex-start;
+  min-height: clamp(200px, 42svh, 420px);
+  padding-top: clamp(18px, 5vw, 58px);
 }
-.sports-description p { max-width: 37ch; margin-top: 12px; }
-.football-entry { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); }
-.football-entry .sports-description { order: 2; }
-.sports-drawing { display: block; width: 100%; height: auto; border: 1px solid #73877b; }
-.rally-player { animation: player-rally 4.2s ease-in-out infinite; }
-.rally-player-away { animation-delay: -2.1s; }
-.rally-ball { transform: translate(161px, 209px); animation: ball-rally 4.2s linear infinite; }
-.pitch-player { animation: pitch-run 4.8s ease-in-out infinite alternate; }
-.pitch-ball { transform: translate(195px, 146px); animation: pitch-pass 6s ease-in-out infinite; }
-@keyframes player-rally {
-  0%, 49%, 100% { transform: none; }
-  13% { transform: translate(7px, -15px) rotate(15deg); }
-  55%, 83% { transform: translate(8px, -5px); }
+.airport-clearing .text-link { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid currentColor; color: #203b42; }
+.airport-clearing .text-link:hover { color: #173a71; }
+.airport-car { offset-rotate: auto; animation: flight 21s -8s linear infinite; }
+.airport-car-0 { animation-duration: 35s; animation-delay: -24s; }
+.airport-car-2 { animation-delay: -16s; }
+.court-ball { transform: translate(52px, 82px); animation: court-rally 4.8s linear infinite; }
+@keyframes court-rally {
+  0%, 100% { transform: translate(52px, 82px); }
+  24% { transform: translate(146px, 58px); }
+  50% { transform: translate(223px, 61px); }
+  76% { transform: translate(132px, 88px); }
 }
-@keyframes ball-rally {
-  0%, 100% { transform: translate(161px, 209px); }
-  26% { transform: translate(319px, 151px); }
-  50% { transform: translate(475px, 152px); }
-  74% { transform: translate(311px, 192px); }
-}
-@keyframes pitch-run { to { transform: translate(11px, 8px); } }
-@keyframes pitch-pass {
-  0%, 100% { transform: translate(195px, 146px); }
-  33% { transform: translate(321px, 239px); }
-  66% { transform: translate(473px, 161px); }
-}
-.tennis-discovery { margin-top: 19px; border-block: 1px solid #576d62; }
-.tennis-discovery > summary { cursor: pointer; touch-action: manipulation; min-height: 44px; padding-block: 12px; font-family: var(--mono); font-size: 13px; }
-.tennis-game { padding: 0 0 12px; }
-.tennis-game .rally-score { margin-block: 10px; min-height: 16px; }
-.game-court { display: block; width: min(100%, 290px); max-height: 34svh; background: #466f68; }
-.game-controls { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-.game-controls button { border: 1px solid #576d62; padding: 5px 9px; min-width: 44px; min-height: 44px; touch-action: none; }
-.game-controls button:enabled:hover { background: #e3e5d4; }
-.game-controls button:disabled { opacity: .45; cursor: default; }
 .ocean-content { min-height: 65svh; }
 .atmosphere-world .contact { padding-top: clamp(120px, 24svh, 265px); }
 .atmosphere-world .contact:focus { outline: none; }
 .atmosphere-world .closing-drawing { opacity: .38; }
-@media (max-width: 760px) {
-  .sports-entry, .football-entry { grid-template-columns: minmax(0, 1fr); gap: 19px; }
-  .football-entry .sports-description { order: 0; }
+@media (max-width: 600px) {
+  .airport-terminal-scene { translate: -208px 12px; }
+  .airport-court-scene { translate: -30px 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .atmosphere-world { display: grid; }
-  .atmosphere-environment, .atmosphere-viewport, .atmosphere-content { display: contents; }
-  :is(.sky-content, .land-content, .ocean-content, .sky-layer, .land-layer, .ocean-layer) {
-    position: relative;
-    grid-column: 1;
-    overflow: hidden;
-  }
-  .sky-content, .sky-layer { grid-row: 1; }
-  .land-content, .land-layer { grid-row: 2; }
-  .ocean-content, .ocean-layer { grid-row: 3; }
-  .land-layer, .ocean-layer { opacity: 1; }
-  .sky-flight-0 { offset-distance: 26%; }
-  .sky-flight-1 { offset-distance: 70%; }
-  .sky-flight-2 { offset-distance: 58%; }
+.atmosphere-world[data-static='true'] { display: grid; }
+.atmosphere-world[data-static='true'] :is(.atmosphere-environment, .atmosphere-viewport, .atmosphere-content) { display: contents; }
+.atmosphere-world[data-static='true'] :is(.sky-content, .land-content, .ocean-content, .sky-layer, .land-layer, .ocean-layer) {
+  position: relative;
+  grid-column: 1;
+  overflow: hidden;
 }
+.atmosphere-world[data-static='true'] :is(.sky-content, .sky-layer) { grid-row: 1; }
+.atmosphere-world[data-static='true'] :is(.land-content, .land-layer) { grid-row: 2; }
+.atmosphere-world[data-static='true'] :is(.ocean-content, .ocean-layer) { grid-row: 3; }
+.atmosphere-world[data-static='true'] :is(.land-layer, .ocean-layer) { opacity: 1; }
+.atmosphere-world[data-static='true'] :is(.sky-flight, .airport-car, .water-fish, .court-ball, .cloud, .water-rays, .water-current, .water-particles) { animation: none; }
+.atmosphere-world[data-static='true'] .sky-flight-0 { offset-distance: 26%; }
+.atmosphere-world[data-static='true'] .sky-flight-1 { offset-distance: 70%; }
+.atmosphere-world[data-static='true'] .sky-flight-2 { offset-distance: 58%; }
+.atmosphere-world[data-static='true'] .airport-car-0 { offset-distance: 54%; }
+.atmosphere-world[data-static='true'] .airport-car-1 { offset-distance: 40%; }
+.atmosphere-world[data-static='true'] .airport-car-2 { offset-distance: 67%; }
+.atmosphere-world[data-static='true'] .water-fish-far { transform: translateX(13%); }

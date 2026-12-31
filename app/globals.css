@@ -249,7 +249,11 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
   .entry-row .chapter-drawing { transform: none; }
 }
 
-.page-turn { animation: enter .32s var(--ease) both; }
+.page-turn { animation: page-arrival .28s var(--ease) both; }
+@keyframes page-arrival {
+  from { opacity: .84; translate: 0 5px; }
+  to { opacity: 1; translate: none; }
+}
 .page-turn:focus { outline: none; }
 
 .chapter-page {
@@ -313,3 +317,34 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
 .specimen[data-wire='true'] .mesh-face { fill-opacity: .15; stroke: #304675; stroke-width: 1.5; }
 .specimen[data-wire='true'] .mesh-face:is(:hover, :focus-visible, [aria-pressed='true']) { fill-opacity: .6; stroke-width: 3; }
 .contact h2 + p { max-width: 32ch; margin-top: 20px; }
+
+.tennis-game { padding: 0 0 12px; }
+.tennis-game > p:first-child { max-width: 46ch; }
+.tennis-game .rally-score { margin-block: 10px; min-height: 16px; }
+.game-court { display: block; width: min(100%, 330px); background: #466f68; }
+.game-controls { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.game-controls button { border: 1px solid #576d62; padding: 5px 9px; min-width: 44px; min-height: 44px; touch-action: none; }
+.game-controls button:enabled:hover { background: #e3e5d4; }
+.game-controls button:disabled { opacity: .45; cursor: default; }
+
+.route-rail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: var(--cream);
+  background: var(--navy);
+  gap: 16px;
+}
+.route-rail a {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 26px);
+  padding-block: clamp(18px, 4vw, 52px);
+  color: #e7e9ef;
+  border-top: 1px solid #57677c;
+  font: clamp(24px, 3.8vw, 51px)/.95 var(--serif);
+}
+.route-rail .route-next { grid-column: 2; justify-content: flex-end; text-align: right; }
+.route-rail a > span { display: grid; gap: 8px; }
+.route-rail .micro { color: #b7c8e3; }
+.route-rail a:hover { color: #b7c8e3; }
+.route-rail .icon { width: 20px; }

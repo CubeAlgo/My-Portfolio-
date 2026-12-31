@@ -1,79 +1,181 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { TimelineAnchors, TimelineLink } from './timeline-link';
 import { ChapterOpening } from '../components/chapter-opening';
-import { MathematicsActivities } from './activities';
 import './mathematics.css';
 
 export const metadata: Metadata = {
   title: 'Mathematics',
-  description: 'Competition results, olympiad problem solving, problem setting and teaching.',
+  description: 'A Grade 8–12 timeline of math contests, olympiad qualifications, and team results.',
 };
 
-const individualResults = [
-  ['2027', 'CMO', 'Qualifier'],
-  ['2026', 'COMC', 'Top 33'],
-  ['2026', 'CSMC', 'Honour Roll'],
-  ['2025', 'USAJMO', 'Qualifier'],
-  ['2025', 'Hypatia', '35/40 · ~top 2.5%'],
-  ['2024', 'Fermat', '142/150 · ~top 2.5%'],
-  ['—', 'Euclid', '78/100'],
-  ['Grade 11', 'AIME', '10'],
-  ['Grade 10', 'AIME', '12'],
+const highlights = [
+  {
+    title: 'CMO 2027',
+    result: 'Qualifier',
+    description: 'Qualifying for the Canadian Mathematical Olympiad was the result of years of contest preparation. My score of 62.5/80 on the 2026 COMC placed 33rd in Canada and earned the qualification.',
+    grades: [12],
+  },
+  {
+    title: 'USAJMO 2025',
+    result: 'Qualifier',
+    description: 'I qualified for the USA Junior Mathematical Olympiad through the AMC 10 and AIME in Grade 10, scoring 12 on the AIME.',
+    grades: [10],
+  },
+  {
+    title: 'CEMC Honour Rolls',
+    result: 'Fermat · Hypatia · CSMC',
+    description: 'I made the Honour Roll on three University of Waterloo CEMC contests across three grades: Fermat (142/150), Hypatia (35/40), and CSMC (53/60).',
+    grades: [10, 11, 12],
+  },
 ];
 
-const teamResults = [
-  ['2026', 'HMMT November Guts', '5th place'],
-  ['2025', 'HMMT November Guts', '5th place'],
-  ['2025', 'HMMT Team', 'Top 10'],
+const timeline = [
+  {
+    grade: 8,
+    title: 'First math contests',
+    description: 'I started competing with the AMC 8 and the Canadian Math Kangaroo Contest.',
+    results: [
+      ['AMC 8', '18/25'],
+      ['CKMC', 'Bronze'],
+    ],
+  },
+  {
+    grade: 9,
+    title: 'Preparing more seriously',
+    description: 'Finishing first in Canada on the CKMC was a turning point. I started making more time to work through contest problems and learn techniques I could use on unfamiliar questions.',
+    results: [
+      ['CKMC', 'Gold · 1st in Canada'],
+    ],
+  },
+  {
+    grade: 10,
+    title: 'Qualifying for USAJMO',
+    description: 'Strong results on the AMC 10 and AIME took me to USAJMO, my first major olympiad qualification. I was exploring competitive programming alongside math and reached USACO Silver.',
+    results: [
+      ['USAJMO 2025', 'Qualifier'],
+      ['Fermat 2024', '142/150 · Honour Roll'],
+    ],
+  },
+  {
+    grade: 11,
+    title: 'Competing as a team',
+    description: 'Hypatia was a chance to work through an individual contest, while HMMT and ARML asked me to solve problems as part of a team. At HMMT November, we placed in both the Guts and Team rounds.',
+    results: [
+      ['HMMT November Guts', '5th place'],
+      ['HMMT November Team', '10th place'],
+      ['Hypatia', '35/40 · Honour Roll'],
+      ['ARML', '2nd overall · Team'],
+    ],
+    gallery: ['2026 ARML', 'Grade 11 HMMT November'],
+  },
+  {
+    grade: 12,
+    title: 'Qualifying for the CMO',
+    description: 'My 2026 COMC result earned a place at the 2027 Canadian Mathematical Olympiad. My team also placed 5th in the HMMT November Guts round again.',
+    results: [
+      ['COMC 2026', '62.5/80 · 33rd in Canada'],
+      ['CMO 2027', 'Qualifier'],
+      ['CSMC 2026', '53/60 · Honour Roll'],
+      ['HMMT November Guts', '5th place'],
+    ],
+    gallery: ['HMMT November · Grade 12'],
+  },
 ];
-
-function ResultsTable({ caption, results }: { caption: string; results: string[][] }) {
-  return (
-    <table className="mathematics-results">
-      <caption>{caption}</caption>
-      <thead>
-        <tr><th scope="col">Year / grade</th><th scope="col">Contest</th><th scope="col">Result</th></tr>
-      </thead>
-      <tbody>
-        {results.map(([year, contest, result]) => (
-          <tr key={`${year}-${contest}`}>
-            <td>{year}</td><th scope="row">{contest}</th><td>{result}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
 
 export default function MathematicsPage() {
   return (
     <article className="chapter-page math-page inset">
       <ChapterOpening chapter="mathematics" />
-      <section className="math-archive" aria-labelledby="results-title">
-        <h2 id="results-title">Competition archive</h2>
-        <div className="mathematics-records">
-          <ResultsTable caption="Individual results" results={individualResults} />
-          <ResultsTable caption="Team results" results={teamResults} />
-          <div className="mathematics-recognition">
-            <h3>Academic recognition</h3>
-            <p>High School Silver Award</p>
-            <p>Scores of 4 or higher in AP Calculus BC, AP Statistics, AP Physics A, and AP Computer Science A.</p>
-          </div>
+
+      <section className="math-archive" aria-labelledby="math-highlights">
+        <h2 id="math-highlights">Featured achievements</h2>
+        <div className="math-features">
+          {highlights.map(({ title, result, description, grades }) => (
+            <details className="math-feature" key={title}>
+              <summary>
+                <span className="math-feature-title">{title}</span>
+                <span className="micro math-feature-result">{result}</span>
+              </summary>
+              <div className="math-feature-body">
+                <p>{description}</p>
+                <ul className="math-grade-links">
+                  {grades.map((grade) => (
+                    <li key={grade}><TimelineLink grade={grade}>Grade {grade} <span aria-hidden="true">↓</span></TimelineLink></li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
         </div>
       </section>
-      <section className="math-archive" aria-labelledby="practice-title">
-        <h2 id="practice-title">Mathematical practice</h2>
-        <div className="mathematics-practice">
-          <div>
-            <h3>Problem setting</h3>
-            <p>At the Ontario Competitive Mathematics Committee (OCMC), I work with eight other setters to write original OMC and OIME problems for about 300 Ontario students. I review solutions and consider each problem’s difficulty, placement, and accessibility. Several of my problems have been selected, including problems 22 and 24 on this year’s OMC.</p>
-          </div>
-          <div>
-            <h3>Teaching</h3>
-            <p>Since June 2026, I’ve taught MCM 45 at Leading Aces Academy and occasionally substituted for ME15 and ME25. I typically teach classes of 8–15 students. To make sense of an unfamiliar problem, we sometimes start by trying cases or using brute force, then look for a more elegant solution. Students discuss their own approaches and point out when one works better.</p>
-          </div>
+
+      <TimelineAnchors />
+      <section className="math-timeline math-section" aria-labelledby="math-timeline">
+        <header className="math-timeline-header">
+          <h2 id="math-timeline">Competition timeline</h2>
+          <nav aria-label="Jump to a grade">
+            <ul className="math-grade-links">
+              {timeline.map(({ grade }) => (
+                <li key={grade}><TimelineLink grade={grade}>Grade {grade}</TimelineLink></li>
+              ))}
+            </ul>
+          </nav>
+        </header>
+        <ol className="math-timeline-list">
+          {timeline.map(({ grade, title, description, results, gallery }) => (
+            <li className="math-grade" key={grade}>
+              <details id={`grade-${grade}`}>
+                <summary className="math-grade-summary">
+                  <span className="math-grade-number"><span className="micro">Grade</span>{grade}</span>
+                  <span className="math-grade-title">{title}</span>
+                </summary>
+                <div className="math-grade-body">
+                  <p>{description}</p>
+                  <div>
+                    <dl className="math-grade-results">
+                      {results.map(([contest, result]) => (
+                        <div key={contest}><dt>{contest}</dt><dd>{result}</dd></div>
+                      ))}
+                      {grade === 10 && <div><dt>USACO</dt><dd><Link href="/achievements/other#achievement-programming">Silver division</Link></dd></div>}
+                    </dl>
+                    {gallery && (
+                      <div className="math-gallery">
+                        {gallery.map((competition) => (
+                          <figure className="math-gallery-slot" key={competition}>
+                            <figcaption><span className="micro">Team gallery</span><strong>{competition}</strong></figcaption>
+                            <p>Photo unavailable</p>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="math-archive" aria-labelledby="math-index">
+        <h2 id="math-index">Results index</h2>
+        <div className="math-index">
+          <dl className="math-grade-results">
+            <div><dt>AIME <span className="micro">Grade 10</span></dt><dd>12</dd></div>
+            <div><dt>AIME <span className="micro">Grade 11</span></dt><dd>10</dd></div>
+            <div><dt>Euclid</dt><dd>78/100</dd></div>
+          </dl>
+          <p>For results from CKMC, CEMC, the olympiads, and team contests, <a href="#math-timeline">see the competition timeline</a>.</p>
         </div>
       </section>
-      <MathematicsActivities />
+
+      <section className="math-archive" aria-labelledby="math-practice">
+        <h2 id="math-practice">Mathematical practice</h2>
+        <ul className="math-practice-links">
+          <li><Link href="/experience#leading-aces">Teaching at Leading Aces Academy <span aria-hidden="true">↗</span></Link></li>
+          <li><Link href="/experience#problem-vault">Explore the Problem Vault <span aria-hidden="true">↗</span></Link></li>
+        </ul>
+      </section>
     </article>
   );
 }

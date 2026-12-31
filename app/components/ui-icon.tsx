@@ -1,4 +1,6 @@
 const paths = {
+  left: 'M14 8H2m5-5L2 8l5 5',
+  right: 'M2 8h12M9 3l5 5-5 5',
   down: 'M8 2v12m-5-5 5 5 5-5',
   up: 'M8 14V2m-5 5 5-5 5 5',
   layers: 'm1.5 5 6.5-3 6.5 3L8 8 1.5 5Zm0 3L8 11l6.5-3m-13 3L8 14l6.5-3',

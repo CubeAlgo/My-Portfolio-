@@ -63,6 +63,7 @@ export function Navigation() {
         </button>
       </div>
       <nav className="navigation micro" id="portfolio-nav" aria-label="Portfolio" data-open={open} ref={nav}>
+        <Link href="/achievements" aria-current={pathname.startsWith('/achievements') ? 'page' : undefined} onNavigate={closeMenu}>Achievements</Link>
         {chapters.map(({ id, title }) => (
           <Link key={id} href={`/${id}`} aria-current={pathname === `/${id}` ? 'page' : undefined} onNavigate={closeMenu}>
             {title}
