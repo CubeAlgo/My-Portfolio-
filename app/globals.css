@@ -124,7 +124,6 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
 .specimen button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .wire-toggle { text-transform: none; letter-spacing: .015em; white-space: nowrap; }
 .specimen .annotation-toggle { padding-inline-start: 0; text-align: left; text-transform: uppercase; letter-spacing: inherit; }
-.annotation-toggle .icon { width: .85em; }
 .art-annotation {
   position: absolute;
   z-index: 2;
@@ -267,14 +266,9 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
   .menu-toggle .icon { width: 16px; height: 16px; }
   .navigation {
     display: none;
-    position: absolute;
-    top: 100%;
-    inset-inline: 0;
-    padding: 4px var(--inset) 12px;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 12px;
-    background: inherit;
-    border-bottom: 1px solid var(--rule);
+    padding-block: 4px 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 12px;
   }
   .navigation[data-open='true'] { display: grid; }
   .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 34px 13px; }

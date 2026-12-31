@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { chapters, portfolio } from '../content';
 import { Icon } from './ui-icon';
 
@@ -78,6 +79,11 @@ export function Navigation() {
     return () => desktop.removeEventListener('change', closeOnDesktop);
   }, []);
 
+  function closeBeforeFragmentNavigation() {
+    // Collapse the in-flow menu before the browser calculates the fragment scroll.
+    if (open) flushSync(() => setOpen(false));
+  }
+
   return (
     <header
       className="masthead inset"
@@ -94,7 +100,7 @@ export function Navigation() {
       }}
     >
       <div className="masthead-inner">
-        <a className="signature" href="#home" onClick={() => setOpen(false)}>
+        <a className="signature" href="#home" onClick={closeBeforeFragmentNavigation}>
           {portfolio.firstName} {portfolio.lastName}
         </a>
         <button
@@ -117,7 +123,7 @@ export function Navigation() {
             onClick={() => {
               selectedFragment.current = id;
               setActive(id);
-              setOpen(false);
+              closeBeforeFragmentNavigation();
             }}
           >
             {title}
