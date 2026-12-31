@@ -15,10 +15,12 @@ export function Navigation() {
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const selectedFragment = useRef('');
 
   useEffect(() => {
     const sections = links.map(({ id }) => document.getElementById(id));
     let frame = 0;
+    let wasAtBottom = false;
 
     function updateActive() {
       frame = 0;
@@ -30,10 +32,14 @@ export function Navigation() {
       });
 
       const root = document.documentElement;
-      if (root.scrollHeight > window.innerHeight && Math.ceil(window.scrollY + window.innerHeight) >= root.scrollHeight - 1) {
-        current = 'contact';
+      const atBottom = root.scrollHeight > window.innerHeight && Math.ceil(window.scrollY + window.innerHeight) >= root.scrollHeight - 1;
+      if (atBottom) {
+        const selected = sections.find((section) => section?.id === selectedFragment.current);
+        current = selected && selected.getBoundingClientRect().top > readingLine ? selected.id : 'contact';
+      } else if (wasAtBottom) {
+        selectedFragment.current = '';
       }
-
+      wasAtBottom = atBottom;
       setActive(current);
     }
 
@@ -41,18 +47,25 @@ export function Navigation() {
       if (!frame) frame = requestAnimationFrame(updateActive);
     }
 
+    function readFragment() {
+      selectedFragment.current = window.location.hash.slice(1);
+      scheduleUpdate();
+    }
+
     const layout = new ResizeObserver(scheduleUpdate);
     layout.observe(document.body);
     if (header.current) layout.observe(header.current);
 
-    updateActive();
+    readFragment();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('hashchange', readFragment);
     return () => {
       cancelAnimationFrame(frame);
       layout.disconnect();
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('hashchange', readFragment);
     };
   }, []);
 
@@ -70,6 +83,9 @@ export function Navigation() {
       className="masthead inset"
       data-tone={active === 'contact' ? 'dark' : 'light'}
       ref={header}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && open) {
           setOpen(false);
@@ -94,7 +110,16 @@ export function Navigation() {
       </div>
       <nav className="navigation micro" id="portfolio-nav" aria-label="Portfolio" data-open={open}>
         {links.map(({ id, title }) => (
-          <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setOpen(false)}>
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-current={active === id ? 'location' : undefined}
+            onClick={() => {
+              selectedFragment.current = id;
+              setActive(id);
+              setOpen(false);
+            }}
+          >
             {title}
           </a>
         ))}

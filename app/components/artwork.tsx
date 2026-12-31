@@ -1,17 +1,29 @@
 'use client';
 
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { useId, useRef, useState, type PointerEvent } from 'react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
+import { useId, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
 import { foldAnnotation } from '../content';
 import { FoldDrawing } from './fold-drawing';
 import { Icon } from './ui-icon';
+
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
+function subscribeToMotionPreference(update: () => void) {
+  const preference = window.matchMedia(reducedMotionQuery);
+  preference.addEventListener('change', update);
+  return () => preference.removeEventListener('change', update);
+}
+
+function readMotionPreference() {
+  return window.matchMedia(reducedMotionQuery).matches;
+}
 
 export function Artwork() {
   const [wireframe, setWireframe] = useState(false);
   const [annotated, setAnnotated] = useState(false);
   const annotationId = useId();
   const figure = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSyncExternalStore(subscribeToMotionPreference, readMotionPreference, () => true);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const rotateY = useSpring(pointerX, { stiffness: 140, damping: 22 });

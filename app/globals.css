@@ -67,7 +67,12 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
   text-transform: uppercase;
 }
 .hero-layout h1 span { display: block; width: max-content; transform: scaleX(1.35); transform-origin: left center; }
-.hero-layout h1 span + span { margin-top: .13em; margin-left: .39em; --entrance-delay: 80ms; }
+.hero-layout h1 span + span {
+  margin-top: .13em;
+  margin-left: .39em;
+  font-kerning: none;
+  --entrance-delay: 80ms;
+}
 .descriptor {
   position: relative;
   z-index: 1;
@@ -109,11 +114,11 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
   pointer-events: none;
   transition: opacity .25s ease, translate .3s var(--ease);
 }
-@media (hover: hover) {
+@media (any-hover: hover), (pointer: none) {
   .art-stage:hover .art-hover-note { opacity: 1; translate: 0; }
   .art-stage:hover .art-contour { opacity: .85; }
 }
-.specimen figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid currentColor; }
+.specimen figcaption { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid currentColor; }
 .specimen button { min-height: 44px; display: inline-flex; gap: 6px; align-items: center; padding: 0 2px; }
 .specimen button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .wire-toggle { text-transform: none; letter-spacing: .015em; white-space: nowrap; }
@@ -189,7 +194,7 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
   transform: translateY(-3px) scale(1.09);
 }
 .entry-row:focus-within .drawing-fill, .entry-row[data-expanded='true'] .drawing-fill { fill-opacity: .23; }
-@media (hover: hover) {
+@media (any-hover: hover), (pointer: none) {
   .entry-row:hover::before { opacity: 1; }
   .entry-row:hover h3 { color: var(--accent); }
   .entry-row:hover .chapter-drawing { opacity: 1; transform: translateY(-3px) scale(1.09); }
