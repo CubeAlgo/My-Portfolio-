@@ -16,8 +16,7 @@ export const chapters = [
     id: 'projects',
     title: 'Projects',
     summary: 'Software projects and experiments.',
-    topics: ['Software', 'Experiments'],
-    detail: 'Apps and programming experiments built independently and in collaboration.',
+    topics: ['Software', 'Experiments', 'Solo and collaborative apps'],
   },
   {
     id: 'experience',

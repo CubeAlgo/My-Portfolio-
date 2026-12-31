@@ -177,6 +177,7 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
 .entry-toggle:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; }
 .entry-row:focus-within h3, .entry-row[data-expanded='true'] h3, .entry:target h3 { color: var(--accent); }
 .entry-summary { max-width: 260px; margin-right: 16px; font: clamp(13px, 1.25vw, 17px)/1.4 var(--sans); }
+.entry-row[data-expanded='true'] .entry-summary { color: var(--accent); }
 .entry-no, .entry-mark { color: var(--accent); }
 .entry-mark { justify-self: end; font-size: 16px; }
 .chapter-drawing {
@@ -267,10 +268,15 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
   .navigation {
     display: none;
     padding-block: 4px 12px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 12px;
+    grid-template-columns: .66fr 1.26fr 1.43fr;
+    gap: 0 6px;
+    reading-flow: grid-rows;
   }
   .navigation[data-open='true'] { display: grid; }
+  .navigation a { font-size: clamp(9px, 2.47vw, 11px); }
+  .navigation a[href='#projects'] { grid-area: 2 / 1; }
+  .navigation a[href='#experience'] { grid-area: 2 / 2; }
+  .navigation a[href='#beyond'] { grid-area: 1 / 3; white-space: nowrap; }
   .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 34px 13px; }
   .hero-layout h1 { font-size: clamp(42px, 16.15vw, 107px); }
   .hero-layout h1 span + span { margin-left: .29em; }
