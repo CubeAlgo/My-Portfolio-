@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { chapters, portfolio } from '../content';
 import { Icon } from './ui-icon';
@@ -79,9 +79,19 @@ export function Navigation() {
     return () => desktop.removeEventListener('change', closeOnDesktop);
   }, []);
 
-  function closeBeforeFragmentNavigation() {
+  function navigateToFragment(event: MouseEvent<HTMLAnchorElement>) {
     // Collapse the in-flow menu before the browser calculates the fragment scroll.
     if (open) flushSync(() => setOpen(false));
+
+    const hash = event.currentTarget.hash;
+    if (event.detail !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || hash !== window.location.hash) return;
+
+    const section = document.getElementById(hash.slice(1));
+    if (!section) return;
+
+    event.preventDefault();
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: 'instant' });
   }
 
   return (
@@ -90,7 +100,9 @@ export function Navigation() {
       data-tone={active === 'contact' ? 'dark' : 'light'}
       ref={header}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
       }}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && open) {
@@ -100,7 +112,7 @@ export function Navigation() {
       }}
     >
       <div className="masthead-inner">
-        <a className="signature" href="#home" onClick={closeBeforeFragmentNavigation}>
+        <a className="signature" href="#home" onClick={navigateToFragment}>
           {portfolio.firstName} {portfolio.lastName}
         </a>
         <button
@@ -120,10 +132,10 @@ export function Navigation() {
             key={id}
             href={`#${id}`}
             aria-current={active === id ? 'location' : undefined}
-            onClick={() => {
+            onClick={(event) => {
               selectedFragment.current = id;
               setActive(id);
-              closeBeforeFragmentNavigation();
+              navigateToFragment(event);
             }}
           >
             {title}
