@@ -16,6 +16,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html:has(:focus-visible) { scroll-behavior: auto; }
 body { margin: 0; background: var(--navy); color: var(--ink); font: 16px/1.48 var(--sans); }
 h1, h2, h3, h4, p, figure, ul { margin: 0; }
 a { color: inherit; text-decoration: none; }
