@@ -3,10 +3,8 @@
 import { useEffect, type ReactNode } from 'react';
 
 function openGrade(id: string) {
-  const panel = document.getElementById(id);
-  if (!(panel instanceof HTMLDetailsElement)) return;
-  panel.open = true;
-  return panel;
+  const details = document.getElementById(id)?.querySelector('details');
+  if (details) details.open = true;
 }
 
 export function TimelineAnchors() {
@@ -26,7 +24,7 @@ export function TimelineLink({ grade, children }: { grade: number; children: Rea
   return (
     <a href={`#${id}`} onClick={(event) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      openGrade(id)?.querySelector('summary')?.focus({ preventScroll: true });
+      openGrade(id);
     }}>
       {children}
     </a>
