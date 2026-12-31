@@ -1,27 +1,34 @@
+import Link from 'next/link';
 import { contact, portfolio } from '../content';
 import { FoldDrawing } from './fold-drawing';
 import { Icon } from './ui-icon';
 
-export function Contact() {
+export function ContactDetails() {
+  const methods = [
+    { label: 'Email', href: contact.email ? `mailto:${contact.email}` : '', text: contact.email },
+    { label: 'LinkedIn', href: contact.linkedinUrl, text: 'LinkedIn profile' },
+    { label: 'GitHub', href: contact.githubUrl, text: 'github.com/CubeAlgo' },
+  ];
+
   return (
-    <section className="contact inset" id="contact" tabIndex={-1} aria-labelledby="contact-title">
+    <dl className="contact-links">
+      {methods.map(({ label, href, text }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{href ? <a href={href}>{text} <Icon name="external" /></a> : 'Not listed'}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function ContactCallout() {
+  return (
+    <section className="contact inset" aria-labelledby="contact-title">
       <div className="contact-top">
         <h2 id="contact-title">Contact</h2>
         <div className="closing-drawing"><FoldDrawing outline /></div>
-        <dl className="contact-links">
-          <div>
-            <dt>GitHub</dt>
-            <dd><a href={contact.githubUrl}>{contact.githubUrl.replace('https://', '')} <Icon name="external" /></a></dd>
-          </div>
-          <div>
-            <dt>LinkedIn</dt>
-            <dd>{contact.linkedinUrl && <a href={contact.linkedinUrl}>LinkedIn <Icon name="external" /></a>}</dd>
-          </div>
-          <div>
-            <dt>Email</dt>
-            <dd>{contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}</dd>
-          </div>
-        </dl>
+        <Link className="text-link micro" href="/contact">Open contact page <Icon name="external" /></Link>
       </div>
     </section>
   );
@@ -32,7 +39,7 @@ export function Footer() {
     <footer className="footer inset">
       <div className="contact-foot">
         <span>{portfolio.firstName} {portfolio.lastName}</span>
-        <a className="micro" href="#home">Back to top <Icon name="up" /></a>
+        <a className="micro" href="#top">Back to top <Icon name="up" /></a>
       </div>
     </footer>
   );

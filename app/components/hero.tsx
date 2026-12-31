@@ -6,11 +6,13 @@ export function Hero() {
   return (
     <section className="opening inset" id="home" tabIndex={-1} aria-labelledby="name">
       <div className="hero-layout">
-        <h1 id="name">
-          <span className="entrance">{portfolio.firstName}</span>{' '}
-          <span className="entrance">{portfolio.lastName}</span>
-        </h1>
-        <p className="descriptor entrance">{portfolio.descriptor}</p>
+        <div className="hero-type">
+          <h1 id="name">
+            <span className="entrance">{portfolio.firstName}</span>{' '}
+            <span className="entrance">{portfolio.lastName}</span>
+          </h1>
+          <p className="descriptor entrance">{portfolio.descriptor}</p>
+        </div>
         <Artwork />
       </div>
       <div className="opening-foot">

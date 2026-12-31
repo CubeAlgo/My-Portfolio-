@@ -1,9 +1,32 @@
 import { useId } from 'react';
 
-export function FoldDrawing({ outline = false }: { outline?: boolean }) {
+const faces = [
+  { plane: 0, path: 'M72 282 306 38 257 209 115 358Z', fill: 'ivory' },
+  { plane: 0, path: 'M306 38 402 105 257 209Z', fill: 'slate' },
+  { plane: 1, path: 'M257 209 402 105 484 162 380 280 272 314Z', fill: 'blue' },
+  { plane: 0, path: 'M115 358 257 209 272 314 218 374Z', fill: '#bcc5d4' },
+  { plane: 1, path: 'M272 314 380 280 333 356 218 374Z', fill: '#213362' },
+  { plane: 2, path: 'M154 249 337 188 433 208 242 281Z', fill: 'rose' },
+  { plane: 2, path: 'M242 281 433 208 366 276 275 326Z', fill: '#763b4b' },
+];
+
+export const planeNames = ['Ivory foundation', 'Cobalt facet', 'Burgundy fold'] as const;
+
+type PlaneControls = {
+  active: number | null;
+  hovered: number | null;
+  select: (plane: number) => void;
+  hover: (plane: number | null) => void;
+};
+
+export function FoldDrawing({ outline = false, controls, describedBy }: {
+  outline?: boolean;
+  controls?: PlaneControls;
+  describedBy?: string;
+}) {
   const id = useId();
   return (
-    <svg className="fold-drawing" viewBox="0 0 530 406" aria-hidden="true">
+    <svg className="fold-drawing" viewBox="0 0 530 406" aria-hidden={controls ? undefined : true} role={controls ? "group" : undefined} aria-label={controls ? "Folded sculpture planes" : undefined} aria-describedby={describedBy}>
       {!outline && (
         <>
           <defs>
@@ -15,13 +38,34 @@ export function FoldDrawing({ outline = false }: { outline?: boolean }) {
           </defs>
           <g className="solids">
             <ellipse cx="273" cy="362" rx="208" ry="25" fill={`url(#${id}-shadow)`} />
-            <path d="M72 282 306 38 257 209 115 358Z" fill={`url(#${id}-ivory)`} />
-            <path d="M306 38 402 105 257 209Z" fill={`url(#${id}-slate)`} />
-            <path d="M257 209 402 105 484 162 380 280 272 314Z" fill={`url(#${id}-blue)`} />
-            <path d="M115 358 257 209 272 314 218 374Z" fill="#bcc5d4" />
-            <path d="M272 314 380 280 333 356 218 374Z" fill="#213362" />
-            <path d="M154 249 337 188 433 208 242 281Z" fill={`url(#${id}-rose)`} />
-            <path d="M242 281 433 208 366 276 275 326Z" fill="#763b4b" />
+            {faces.map(({ plane, path, fill }, index) => {
+              const navigable = index === 0 || index === 2 || index === 6;
+              return (
+                <path
+                  key={path}
+                  className={controls ? 'fold-face' : undefined}
+                  d={path}
+                  fill={fill.startsWith('#') ? fill : `url(#${id}-${fill})`}
+                  data-highlight={controls?.hovered === plane || controls?.active === plane}
+                  role={controls && navigable ? 'button' : undefined}
+                  tabIndex={controls && navigable ? 0 : undefined}
+                  aria-hidden={controls && !navigable ? true : undefined}
+                  aria-label={controls && navigable ? planeNames[plane] : undefined}
+                  aria-pressed={controls && navigable ? controls.active === plane : undefined}
+                  onClick={controls ? () => controls.select(plane) : undefined}
+                  onPointerEnter={controls ? () => controls.hover(plane) : undefined}
+                  onPointerLeave={controls ? () => controls.hover(null) : undefined}
+                  onFocus={controls && navigable ? () => controls.hover(plane) : undefined}
+                  onBlur={controls && navigable ? () => controls.hover(null) : undefined}
+                  onKeyDown={controls && navigable ? (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      controls.select(plane);
+                    }
+                  } : undefined}
+                />
+              );
+            })}
           </g>
         </>
       )}
