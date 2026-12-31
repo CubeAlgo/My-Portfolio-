@@ -18,7 +18,8 @@ export function Navigation() {
   useEffect(() => {
     if (previousPath.current !== pathname) {
       previousPath.current = pathname;
-      document.getElementById('main-content')?.focus({ preventScroll: true });
+      const destination = window.location.hash === '#contact' ? 'contact' : 'main-content';
+      document.getElementById(destination)?.focus({ preventScroll: true });
     }
   }, [pathname]);
 
@@ -65,7 +66,9 @@ export function Navigation() {
       </div>
       <nav className="navigation micro" id="portfolio-nav" aria-label="Portfolio" data-open={open} ref={nav}>
         {links.map(({ id, title }) => (
-          <Link key={id} href={`/${id}`} aria-current={pathname === `/${id}` ? 'page' : undefined} onNavigate={closeMenu}>
+          <Link key={id} href={id === 'contact' ? '/#contact' : `/${id}`} aria-current={pathname === `/${id}` ? 'page' : undefined} onClick={() => {
+            if (id === 'contact' && pathname === '/') closeMenu();
+          }} onNavigate={closeMenu}>
             {title}
           </Link>
         ))}

@@ -1,86 +1,134 @@
 'use client';
 
 import { useState } from 'react';
+import { faceNormal, faces, isSolved, makeCube, rotate, scrambleCube, turn, type Face, type Sticker, type Vector } from '../beyond/cube-state';
 
-type Vector = [number, number, number];
-type Axis = 0 | 1 | 2;
-type Face = { name: string; letter: string; axis: Axis; side: 1 | -1; color: string };
-type Sticker = { id: string; position: Vector; normal: Vector; color: string };
+const isometricX = Math.sqrt(3) / 2;
 
-const faces: Face[] = [
-  { name: 'Front', letter: 'F', axis: 2, side: 1, color: '#439382' },
-  { name: 'Right', letter: 'R', axis: 0, side: 1, color: '#c44055' },
-  { name: 'Up', letter: 'U', axis: 1, side: 1, color: '#f5f0e5' },
-  { name: 'Back', letter: 'B', axis: 2, side: -1, color: '#4d78db' },
-  { name: 'Left', letter: 'L', axis: 0, side: -1, color: '#de8052' },
-  { name: 'Down', letter: 'D', axis: 1, side: -1, color: '#e5c565' },
-];
-
-function makeCube(): Sticker[] {
-  return faces.flatMap(({ axis, side, color, letter }) =>
-    [-1, 0, 1].flatMap((a) => [-1, 0, 1].map((b) => {
-      const position: Vector = [0, 0, 0];
-      position[axis] = side;
-      position[(axis + 1) % 3] = a;
-      position[(axis + 2) % 3] = b;
-      const normal: Vector = [0, 0, 0];
-      normal[axis] = side;
-      return { id: `${letter}${a}${b}`, position, normal, color };
-    })),
-  );
+function project([x, y, z]: Vector) {
+  return [150 + 42 * isometricX * (x - z), 133 + 42 * ((x + z) / 2 - y)];
 }
 
-function rotate(vector: Vector, axis: Axis, direction: number): Vector {
-  const first = (axis + 1) % 3;
-  const second = (axis + 2) % 3;
-  const result: Vector = [...vector];
-  result[first] = -direction * vector[second];
-  result[second] = direction * vector[first];
-  return result;
+function centerOf(position: Vector, normal: Vector): Vector {
+  return [position[0] + normal[0] / 2, position[1] + normal[1] / 2, position[2] + normal[2] / 2];
 }
 
-function rotateSticker(sticker: Sticker, axis: Axis, direction: number): Sticker {
-  return { ...sticker, position: rotate(sticker.position, axis, direction), normal: rotate(sticker.normal, axis, direction) };
-}
-
-function polygon({ position, normal }: Sticker) {
+function polygon(center: Vector, normal: Vector, radius: number) {
   const axis = normal.findIndex(Boolean);
-  const first = (axis + 1) % 3;
-  const second = (axis + 2) % 3;
-  return [[-.45, -.45], [.45, -.45], [.45, .45], [-.45, .45]].map(([a, b]) => {
-    const point = [...position];
-    point[axis] += normal[axis] * .5;
-    point[first] += a;
-    point[second] += b;
-    const [x, y, z] = point;
-    return `${120 + 29 * (x - z)},${107 - 32 * y + 15.5 * (x + z)}`;
+  return [[-radius, -radius], [radius, -radius], [radius, radius], [-radius, radius]].map(([a, b]) => {
+    const point: Vector = [...center];
+    point[(axis + 1) % 3] += a;
+    point[(axis + 2) % 3] += b;
+    return project(point).join(',');
   }).join(' ');
 }
 
-export function Cube() {
-  const [stickers, setStickers] = useState(makeCube);
-  const [moves, setMoves] = useState(0);
-  const visible = stickers.filter(({ normal }) => normal.includes(1));
+// Screen right and screen down when looking straight at each face.
+const faceReadingAxes: Record<Face['letter'], [Vector, Vector]> = {
+  U: [[1, 0, 0], [0, 0, 1]],
+  R: [[0, 0, -1], [0, -1, 0]],
+  F: [[1, 0, 0], [0, -1, 0]],
+  D: [[1, 0, 0], [0, 0, -1]],
+  L: [[0, 0, 1], [0, -1, 0]],
+  B: [[-1, 0, 0], [0, -1, 0]],
+};
 
-  function turn({ axis, side }: Face) {
-    setStickers((current) => current.map((sticker) =>
-      sticker.position[axis] === side ? rotateSticker(sticker, axis, -side) : sticker,
-    ));
-    setMoves((count) => count + 1);
+function describeFace(stickers: Sticker[], face: Face) {
+  const [right, down] = faceReadingAxes[face.letter];
+  const rows = [Array<string>(3), Array<string>(3), Array<string>(3)];
+  for (const { normal, position: [x, y, z], face: origin } of stickers) {
+    if (normal[face.axis] !== face.side) continue;
+    const column = 1 + x * right[0] + y * right[1] + z * right[2];
+    const row = 1 + x * down[0] + y * down[1] + z * down[2];
+    rows[row][column] = origin.name;
+  }
+  return rows.map((row) => row.join(', ')).join(' / ');
+}
+
+export function Cube() {
+  const [{ stickers, moves }, setPuzzle] = useState(() => ({ stickers: makeCube(), moves: 0 }));
+  const [yaw, setYaw] = useState(0);
+  const [underside, setUnderside] = useState(false);
+  const [showLabels, setShowLabels] = useState(false);
+
+  function view(vector: Vector): Vector {
+    for (let step = 0; step < yaw; step++) vector = rotate(vector, 1, 1);
+    return underside ? [vector[0], -vector[1], -vector[2]] : vector;
+  }
+
+  const visibleFaces = faces.filter((face) => view(faceNormal(face)).includes(1));
+  const visibleStickers = stickers.map((sticker) => ({
+    ...sticker, position: view(sticker.position), normal: view(sticker.normal),
+  })).filter(({ normal }) => normal.includes(1));
+
+  function play(face: Face, clockwise: boolean) {
+    setPuzzle((current) => ({ stickers: turn(current.stickers, face, clockwise), moves: current.moves + 1 }));
+  }
+
+  function reset() {
+    setPuzzle({ stickers: makeCube(), moves: 0 });
+    setYaw(0);
+    setUnderside(false);
   }
 
   return (
-    <div className="cube">
-      <svg viewBox="0 0 240 214" role="img" aria-label="Isometric view of the speedcube">
-        {visible.map((sticker) => <polygon key={sticker.id} points={polygon(sticker)} fill={sticker.color} stroke="#202637" strokeWidth="1.1" />)}
-      </svg>
-      <div className="cube-controls micro" aria-label="Cube controls" role="group">
-        {faces.map((face) => <button key={face.letter} type="button" onClick={() => turn(face)} aria-label={`Turn ${face.name.toLowerCase()} face clockwise`}>{face.letter}</button>)}
-      </div>
-      <div className="cube-controls micro">
-        <button type="button" onClick={() => setStickers((current) => current.map((sticker) => rotateSticker(sticker, 1, 1)))}>Rotate view</button>
-        <button type="button" onClick={() => { setStickers(makeCube()); setMoves(0); }}>Reset cube</button>
-        <output aria-live="polite">{moves} {moves === 1 ? 'move' : 'moves'}</output>
+    <div className="beyond-cube">
+      <figure className="beyond-cube-figure">
+        <div className="beyond-cube-stage">
+          <svg viewBox="0 0 300 286" role="img" aria-label={`Isometric cube showing ${visibleFaces.map(({ name }) => name.toLowerCase()).join(', ')} faces`}>
+            <ellipse cx="150" cy="266" rx="72" ry="12" fill="#121827" opacity=".11" />
+            {visibleFaces.map((face) => {
+              const normal = view(faceNormal(face));
+              return <polygon key={face.letter} points={polygon(centerOf(normal, normal), normal, 1.5)} fill="#252532" stroke="#252532" strokeWidth="1.5" />;
+            })}
+            {visibleStickers.map(({ id, position, normal, face }) => {
+              const center = centerOf(position, normal);
+              const [x, y] = project(center);
+              return (
+                <g key={id} data-sticker={id}>
+                  <polygon points={polygon(center, normal, .451)} fill={face.color} />
+                  {showLabels && <text x={x} y={y} fill={face.ink} textAnchor="middle" dominantBaseline="central">{face.letter}</text>}
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+        <figcaption>
+          <div className="beyond-view-tools">
+            <button type="button" onClick={() => setYaw((current) => (current + 1) % 4)}>Rotate view</button>
+            <button type="button" aria-pressed={underside} onClick={() => setUnderside((current) => !current)}>View underside</button>
+            <button type="button" aria-pressed={showLabels} onClick={() => setShowLabels((current) => !current)}>Sticker labels</button>
+          </div>
+          <details className="beyond-face-readout">
+            <summary>Read the cube state</summary>
+            <p>Each sticker is named for its starting face. Rows go from top to bottom.</p>
+            <dl>
+              {faces.map((face) => <div key={face.letter}><dt>{face.name}</dt><dd>{describeFace(stickers, face)}</dd></div>)}
+            </dl>
+          </details>
+        </figcaption>
+      </figure>
+      <div className="beyond-cube-panel">
+        <output className="beyond-cube-status micro" aria-live="polite">
+          <span>{isSolved(stickers) ? 'Solved' : 'Unsolved'}</span>
+          <span>{moves} {moves === 1 ? 'move' : 'moves'}</span>
+        </output>
+        <div className="beyond-turns" role="group" aria-label="Face turns">
+          {faces.map((face) => (
+            <div className="beyond-turn-row" key={face.letter}>
+              <span className="beyond-turn-name">
+                <i style={{ backgroundColor: face.color }} aria-hidden="true" />
+                {face.name}
+              </span>
+              <button type="button" onClick={() => play(face, true)} aria-label={`Turn ${face.name.toLowerCase()} face clockwise`}>{face.letter}</button>
+              <button type="button" onClick={() => play(face, false)} aria-label={`Turn ${face.name.toLowerCase()} face counterclockwise`}>{face.letter}′</button>
+            </div>
+          ))}
+        </div>
+        <div className="beyond-cube-actions">
+          <button type="button" onClick={() => setPuzzle({ stickers: scrambleCube(), moves: 0 })}>Scramble</button>
+          <button type="button" onClick={reset}>Reset cube</button>
+        </div>
       </div>
     </div>
   );

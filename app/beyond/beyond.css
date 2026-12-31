@@ -1,0 +1,278 @@
+.beyond-page {
+  --beyond-plum: #703b4c;
+  --beyond-rule: #a8988c;
+  --beyond-tile: #e3d8cb;
+  --beyond-panel: #202432;
+}
+
+.beyond-page .beyond-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 78px);
+  padding-block: clamp(40px, 7vw, 104px);
+  border-block: 1px solid var(--beyond-rule);
+}
+
+.beyond-page .beyond-opening h1 {
+  margin-block: 16px 21px;
+  font: 400 clamp(64px, 10.1vw, 155px)/.8 var(--serif);
+  letter-spacing: -.045em;
+}
+
+.beyond-page .beyond-opening .micro { color: var(--beyond-plum); }
+.beyond-page .beyond-opening p:last-child { max-width: 32ch; font-size: clamp(16px, 1.65vw, 22px); }
+.beyond-page .beyond-aperture { width: 100%; color: var(--beyond-plum); }
+
+.beyond-page .beyond-section {
+  padding-block: clamp(38px, 6vw, 88px);
+  border-bottom: 1px solid var(--beyond-rule);
+}
+
+.beyond-page .beyond-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin-bottom: clamp(20px, 3vw, 40px);
+}
+
+.beyond-page .beyond-section-head p { max-width: 44ch; }
+
+.beyond-page .beyond-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 2vw, 32px);
+  padding: 0;
+  list-style: none;
+}
+
+.beyond-page .beyond-photo-frames { grid-template-columns: minmax(0, 1.5fr) minmax(0, .75fr) minmax(0, 1fr); }
+
+.beyond-page .beyond-photo-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  background: var(--beyond-tile);
+}
+
+.beyond-page .beyond-photo-open::after {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--paper);
+  color: var(--beyond-plum);
+  content: '+';
+  font-size: 23px;
+  line-height: 1;
+}
+
+.beyond-page .beyond-photo-open:is(:hover, :focus-visible)::after { background: var(--beyond-plum); color: var(--cream); }
+
+.beyond-page .beyond-photo-open :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+}
+
+.beyond-page :is(.beyond-photo-open, .beyond-lightbox-image) svg {
+  background: var(--beyond-tile);
+  fill: none;
+  stroke: #8d7e74;
+  stroke-width: 2;
+}
+
+.beyond-page .beyond-photo-frames li:nth-child(2) svg { background: #e8ded3; }
+.beyond-page .beyond-photo-frames li:nth-child(3) svg { background: #ded6cd; }
+.beyond-page .beyond-photo-grid figcaption { padding-top: 9px; font-size: 14px; }
+
+.beyond-page .beyond-lightbox {
+  width: min(94vw, 960px);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid #6c6d79;
+  background: var(--beyond-panel);
+  color: var(--cream);
+}
+
+.beyond-page .beyond-lightbox::backdrop { background: #141622d9; }
+.beyond-page:has(.beyond-lightbox[open]) { overscroll-behavior: contain; }
+body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
+
+.beyond-page .beyond-lightbox-bar,
+.beyond-page .beyond-lightbox figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 18px;
+  align-items: center;
+}
+
+.beyond-page .beyond-lightbox-bar + figure { margin-top: 12px; }
+.beyond-page .beyond-lightbox figcaption { align-items: baseline; padding-block: 12px; }
+.beyond-page .beyond-lightbox figcaption .micro { white-space: nowrap; }
+
+.beyond-page .beyond-lightbox-image {
+  display: grid;
+  place-items: center;
+  height: min(63dvh, 660px);
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.beyond-page .beyond-lightbox-image :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.beyond-page .beyond-lightbox-image svg { background: none; }
+
+.beyond-page .beyond-lightbox button,
+.beyond-page .beyond-cube button {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 10px;
+  border: 1px solid currentColor;
+  font: 400 12px/1.2 var(--mono);
+}
+
+.beyond-page .beyond-lightbox button { background: var(--beyond-panel); }
+
+.beyond-page .beyond-lightbox button:hover,
+.beyond-page .beyond-cube-panel button:hover { background: var(--cream); color: var(--beyond-panel); }
+
+.beyond-page .beyond-cube {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  border: 1px solid var(--beyond-rule);
+}
+
+.beyond-page .beyond-cube-figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  background: #e6dbce;
+}
+
+.beyond-page .beyond-cube-stage {
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 4vw, 44px);
+  background: radial-gradient(circle, #806a5f55 .8px, transparent 1px) 50% 50% / 15px 15px;
+}
+
+.beyond-page .beyond-cube-stage svg { display: block; width: min(100%, 390px); }
+.beyond-page .beyond-cube-stage text { font: 11px var(--mono); }
+
+.beyond-page .beyond-view-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px;
+  border-top: 1px solid var(--beyond-rule);
+  background: #eee6d9;
+}
+
+.beyond-page .beyond-view-tools button:is(:hover, [aria-pressed='true']) { background: var(--beyond-plum); color: var(--cream); }
+
+.beyond-page .beyond-face-readout {
+  padding-inline: 10px;
+  border-top: 1px solid var(--beyond-rule);
+  background: #eee6d9;
+  font-size: 13px;
+}
+
+.beyond-page .beyond-face-readout summary { padding-block: 12px; min-height: 44px; cursor: pointer; }
+.beyond-page .beyond-face-readout summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.beyond-page .beyond-face-readout dt { font-weight: bold; }
+.beyond-page .beyond-face-readout dd { margin: 0 0 8px; }
+
+.beyond-page .beyond-cube-panel {
+  padding: clamp(12px, 3.6vw, 48px);
+  background: var(--beyond-panel);
+  color: var(--cream);
+}
+
+.beyond-page .beyond-cube-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: #f0c4ac;
+}
+
+.beyond-page .beyond-turn-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(44px, 28%));
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px;
+  border-top: 1px solid #655f66;
+}
+
+.beyond-page .beyond-turn-name { display: flex; align-items: center; gap: 8px; }
+.beyond-page .beyond-turn-name i { width: 10px; height: 10px; border-radius: 50%; }
+.beyond-page .beyond-turn-row button { padding: 0; font-size: 15px; }
+
+.beyond-page .beyond-cube-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #655f66;
+}
+
+.beyond-page .beyond-cube-actions button:first-child { background: var(--cream); color: var(--beyond-panel); }
+.beyond-page .beyond-cube-actions button:first-child:hover { background: #f0c4ac; }
+
+.beyond-page .beyond-interests { padding-bottom: 0; border-bottom: 0; }
+
+.beyond-page .beyond-interests ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  border-bottom: 1px solid var(--beyond-rule);
+  list-style: none;
+}
+
+.beyond-page .beyond-interests li {
+  padding: clamp(15px, 2.4vw, 35px) clamp(10px, 2.4vw, 35px) clamp(18px, 3vw, 42px) 0;
+  border-top: 1px solid var(--beyond-rule);
+}
+
+.beyond-page .beyond-interests h3 { margin-bottom: 8px; }
+.beyond-page .beyond-interests p { max-width: 32ch; }
+
+@media (max-width: 760px) {
+  .beyond-page .beyond-opening { grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); gap: 10px; }
+  .beyond-page .beyond-opening h1 { font-size: clamp(56px, 11vw, 100px); }
+  .beyond-page .beyond-cube { grid-template-columns: minmax(0, 1fr); }
+  .beyond-page .beyond-cube-stage svg { max-width: 320px; }
+}
+
+@media (max-width: 600px) {
+  .beyond-page .beyond-opening { grid-template-columns: minmax(0, 1fr); }
+  .beyond-page .beyond-aperture { max-width: 330px; justify-self: center; }
+  .beyond-page .beyond-photo-grid,
+  .beyond-page .beyond-interests ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beyond-page .beyond-photo-frames li:first-child { grid-column: 1 / -1; }
+  .beyond-page .beyond-lightbox-image { height: min(57dvh, 460px); }
+}
+
+@media (max-width: 340px) {
+  .beyond-page .beyond-interests ul { grid-template-columns: minmax(0, 1fr); }
+}

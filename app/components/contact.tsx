@@ -1,13 +1,13 @@
-import Link from 'next/link';
 import { contact, portfolio } from '../content';
 import { FoldDrawing } from './fold-drawing';
 import { Icon } from './ui-icon';
 
-export function ContactDetails() {
+function ContactDetails() {
   const methods = [
-    { label: 'Email', href: contact.email ? `mailto:${contact.email}` : '', text: contact.email },
+    { label: 'Email', href: `mailto:${contact.email}`, text: contact.email },
     { label: 'LinkedIn', href: contact.linkedinUrl, text: 'LinkedIn profile' },
     { label: 'GitHub', href: contact.githubUrl, text: 'github.com/CubeAlgo' },
+    { label: 'Art of Problem Solving', href: contact.aopsUrl, text: 'cubealgo15' },
   ];
 
   return (
@@ -15,7 +15,7 @@ export function ContactDetails() {
       {methods.map(({ label, href, text }) => (
         <div key={label}>
           <dt>{label}</dt>
-          <dd>{href ? <a href={href}>{text} <Icon name="external" /></a> : 'Not listed'}</dd>
+          <dd><a href={href}>{text} <Icon name="external" /></a></dd>
         </div>
       ))}
     </dl>
@@ -24,11 +24,11 @@ export function ContactDetails() {
 
 export function ContactCallout() {
   return (
-    <section className="contact inset" aria-labelledby="contact-title">
+    <section className="contact inset" id="contact" tabIndex={-1} aria-labelledby="contact-title">
       <div className="contact-top">
-        <h2 id="contact-title">Contact</h2>
-        <div className="closing-drawing"><FoldDrawing outline /></div>
-        <Link className="text-link micro" href="/contact">Open contact page <Icon name="external" /></Link>
+        <div><h2 id="contact-title">Contact</h2><p>Have a problem, a project, or a good book to share? I’d love to hear from you.</p></div>
+        <div className="closing-drawing"><FoldDrawing /></div>
+        <ContactDetails />
       </div>
     </section>
   );
