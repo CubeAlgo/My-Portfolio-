@@ -1,0 +1,32 @@
+.court {
+  touch-action: manipulation;
+}
+
+.controls:global(.game-controls) {
+  display: grid;
+  grid-template-columns: minmax(54px, 1fr) minmax(82px, 1.4fr) minmax(54px, 1fr);
+  width: min(100%, 330px);
+  gap: 8px;
+}
+
+.controls button {
+  min-height: 56px;
+  user-select: none;
+}
+
+.controls .direction {
+  font-size: 1.35rem;
+}
+
+.controls .direction[aria-disabled='true'] {
+  opacity: .45;
+  cursor: default;
+}
+
+.controls .action {
+  touch-action: manipulation;
+}
+
+.controls .action:nth-child(4) {
+  grid-column: 2;
+}

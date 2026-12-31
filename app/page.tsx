@@ -14,6 +14,7 @@ export default function HomePage() {
         <ChapterIndex />
         <div className="airport-clearing inset">
           <Link className="text-link micro" href="/achievements">Explore achievements <Icon name="external" /></Link>
+          <Link className="text-link micro" href="/beyond#tennis-title">Play tennis <Icon name="external" /></Link>
         </div>
       </>
     } ocean={<Reveal><ContactCallout /></Reveal>} />

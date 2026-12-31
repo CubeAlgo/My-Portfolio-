@@ -113,20 +113,6 @@
 .beyond-page .beyond-gallery-photography li:nth-child(3) svg { background: var(--tile); }
 .beyond-page .beyond-photo-grid figcaption { padding-top: 9px; font-size: 14px; }
 
-@media (hover: hover) and (pointer: fine) {
-  .beyond-page .beyond-photo-grid figcaption {
-    position: absolute;
-    inset: auto 0 0;
-    padding: 8px 10px;
-    background: var(--beyond-panel);
-    color: var(--cream);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .beyond-page .beyond-photo-grid figure:is(:hover, :focus-within) figcaption { opacity: 1; }
-}
-
 .beyond-page .beyond-lightbox {
   width: min(94vw, 960px);
   max-width: none;
@@ -196,14 +182,14 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
   display: grid;
   grid-template-rows: 1fr auto;
   min-width: 0;
-  background: #e6dbce;
+  background: var(--tile);
 }
 
 .beyond-page .beyond-cube-stage {
   display: grid;
   place-items: center;
   padding: clamp(14px, 4vw, 44px);
-  background: radial-gradient(circle, #806a5f55 .8px, transparent 1px) 50% 50% / 15px 15px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--rule) 40%, transparent) .8px, transparent 1px) 50% 50% / 15px 15px;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -220,7 +206,7 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
   gap: 7px;
   padding: 10px;
   border-top: 1px solid var(--beyond-rule);
-  background: #eee6d9;
+  background: var(--panel-alt);
 }
 
 .beyond-page .beyond-view-tools p { flex-basis: 100%; font-size: 13px; }
@@ -229,7 +215,7 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
 .beyond-page .beyond-face-readout {
   padding-inline: 10px;
   border-top: 1px solid var(--beyond-rule);
-  background: #eee6d9;
+  background: var(--panel-alt);
   font-size: 13px;
 }
 
@@ -346,3 +332,25 @@ body:has(.beyond-page .beyond-lightbox[open]) { overflow: hidden; }
 @media (max-width: 340px) {
   .beyond-page .beyond-interests ul { grid-template-columns: minmax(0, 1fr); }
 }
+
+.beyond-page { position: relative; }
+.beyond-botanical { position: absolute; inset: 0; overflow: clip; pointer-events: none; color: var(--botanical); }
+.beyond-page .beyond-botanical .beyond-vine {
+  position: absolute;
+  width: clamp(42px, 6vw, 102px);
+  opacity: .38;
+  transform-origin: 50% 0;
+  top: 21%;
+  right: 0;
+  rotate: 71deg;
+}
+.beyond-page .beyond-botanical .beyond-vine:nth-child(2) { top: 65%; right: auto; left: 0; rotate: -73deg; }
+.beyond-leaf-drift { position: absolute; width: clamp(15px, 2.5vw, 30px); top: 46%; right: 0; opacity: .56; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .beyond-botanical .beyond-vine { animation: vine-sway linear both; animation-timeline: view(); }
+    .beyond-leaf-drift { animation: leaf-drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes vine-sway { from { transform: rotate(-6deg); } to { transform: rotate(12deg); } }
+@keyframes leaf-drift { from { transform: translate(0, -30px) rotate(4deg); } to { transform: translate(-8px, 72px) rotate(-17deg); } }

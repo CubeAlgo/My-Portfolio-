@@ -156,7 +156,7 @@ export function ProblemVault() {
                       {exhibits.map(({ src, alt, width, height, caption }) => (
                         <li key={src}>
                           <figure>
-                            <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 720px) 85vw, 40vw" />
+                            <a href={src} target="_blank" rel="noreferrer"><Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 720px) 85vw, 40vw" /></a>
                             {caption && <figcaption>{caption}</figcaption>}
                           </figure>
                         </li>

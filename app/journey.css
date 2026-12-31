@@ -69,7 +69,7 @@
   min-height: clamp(200px, 42svh, 420px);
   padding-top: clamp(18px, 5vw, 58px);
 }
-.airport-clearing .text-link { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid currentColor; color: var(--ink); }
+.airport-clearing .text-link { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding-inline: 9px; border-bottom: 1px solid currentColor; color: var(--ink); background: var(--paper); }
 .airport-clearing .text-link:hover { color: var(--accent); }
 .airport-car { offset-rotate: auto; animation: flight 21s -8s linear infinite; }
 .airport-car-0 { animation-duration: 35s; animation-delay: -24s; }
@@ -109,6 +109,23 @@
 .atmosphere-world[data-static='true'] .airport-car-2 { offset-distance: 67%; }
 .atmosphere-world[data-static='true'] .water-fish-far { transform: translateX(13%); }
 
-.atmosphere-world .index { background: linear-gradient(180deg, var(--index-high), var(--index-low)); }
+.atmosphere-world .index { background: linear-gradient(180deg, var(--index-high), var(--index-low) 82%, transparent); }
 .atmosphere-world .contact { background: linear-gradient(180deg, transparent, var(--water-backing) 30%, var(--water-depth-backing) 100%); }
 .math-gallery-slot img, .vault-exhibit img { display: block; width: 100%; height: auto; }
+
+.atmosphere-content { pointer-events: none; }
+:is(.sky-content, .index, .airport-clearing a, .ocean-content) { pointer-events: auto; }
+.airport-clearing { gap: 12px 24px; flex-wrap: wrap; align-content: flex-start; }
+.airport-court-scene[data-active='true'] .airport-court-hit { pointer-events: auto; cursor: pointer; }
+.airport-court-scene:is(:focus-visible, :hover) .airport-court-hit { stroke: var(--airport-light); stroke-width: 6; }
+.runway-flight { offset-rotate: auto; animation: flight 22s linear -6s infinite; }
+.runway-flight-1 { animation-duration: 29s; animation-delay: -18s; }
+.runway-lights { opacity: .8; }
+.tower-light { animation: tower-light 3.4s ease-in-out infinite; }
+@keyframes tower-light {
+  0%, 74%, 100% { opacity: .38; }
+  81%, 89% { opacity: 1; }
+}
+.atmosphere-world[data-static='true'] :is(.runway-flight, .tower-light) { animation: none; }
+.atmosphere-world[data-static='true'] .runway-flight-0 { offset-distance: 26%; }
+.atmosphere-world[data-static='true'] .runway-flight-1 { offset-distance: 71%; }

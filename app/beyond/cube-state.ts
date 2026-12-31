@@ -1,6 +1,7 @@
 export type Vector = [number, number, number];
-type Axis = 0 | 1 | 2;
+export type Axis = 0 | 1 | 2;
 export type Direction = 1 | -1;
+export type LayerTurn = { axis: Axis; layer: -1 | 0 | 1; direction: Direction };
 
 export const faces = [
   { name: 'Up', letter: 'U', axis: 1, side: 1, color: '#f5f0e5', ink: '#21212b' },
@@ -44,17 +45,23 @@ export function rotate(vector: Vector, axis: Axis, direction: Direction): Vector
   return result;
 }
 
-export function turn(stickers: Sticker[], { axis, side }: Face, clockwise: boolean): Sticker[] {
-  const direction = clockwise ? -side as Direction : side;
-  return stickers.map((sticker) => sticker.position[axis] === side ? {
+export function turnLayer(stickers: Sticker[], { axis, layer, direction }: LayerTurn): Sticker[] {
+  return stickers.map((sticker) => sticker.position[axis] === layer ? {
     ...sticker,
     position: rotate(sticker.position, axis, direction),
     normal: rotate(sticker.normal, axis, direction),
   } : sticker);
 }
 
+export function turn(stickers: Sticker[], { axis, side }: Face, clockwise: boolean): Sticker[] {
+  return turnLayer(stickers, { axis, layer: side, direction: clockwise ? -side as Direction : side });
+}
+
 export function isSolved(stickers: Sticker[]) {
-  return stickers.every(({ normal, face }) => normal[face.axis] === face.side);
+  return faces.every(({ axis, side }) => {
+    const sideStickers = stickers.filter(({ normal }) => normal[axis] === side);
+    return sideStickers.length === 9 && sideStickers.every(({ face }) => face.letter === sideStickers[0].face.letter);
+  });
 }
 
 export function scrambleCube() {

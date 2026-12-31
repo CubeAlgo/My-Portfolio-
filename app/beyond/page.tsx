@@ -54,6 +54,12 @@ function GardenVine({ edge = false }: { edge?: boolean }) {
 export default function BeyondPage() {
   return (
     <article className="chapter-page beyond-page inset">
+      <div className="beyond-botanical" aria-hidden="true">
+        <GardenVine edge /><GardenVine edge />
+        <svg className="beyond-leaf-drift" viewBox="0 0 34 120">
+          <path d="M5 11c0-6 7-10 14-9-2 7-8 12-14 9ZM23 57c-6-4-7-11-3-17 5 5 7 11 3 17ZM4 110c1-8 5-12 13-13 0 8-7 12-13 13Z" fill="currentColor" />
+        </svg>
+      </div>
       <header className="beyond-opening">
         <div>
           <p className="micro">Chapter 04</p>
