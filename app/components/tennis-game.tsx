@@ -93,6 +93,10 @@ export function TennisGame() {
     held.current.set(event.pointerId, direction);
   }
 
+  function release(event: PointerEvent<HTMLButtonElement>) {
+    held.current.delete(event.pointerId);
+  }
+
   function nudge(direction: number) {
     const next = {
       ...frame.current,
@@ -108,7 +112,9 @@ export function TennisGame() {
     return (
       <button type="button" aria-label={direction < 0 ? 'Move left' : 'Move right'} disabled={phase !== 'playing'}
         onPointerDown={(event) => press(event, direction)}
-        onLostPointerCapture={(event) => held.current.delete(event.pointerId)}
+        onPointerUp={release}
+        onPointerCancel={release}
+        onLostPointerCapture={release}
         onKeyDown={(event) => {
           if (event.key !== ' ' && event.key !== 'Enter') return;
           event.preventDefault();
