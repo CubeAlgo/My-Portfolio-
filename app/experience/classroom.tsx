@@ -1,3 +1,5 @@
+import { ChalkSteps } from './chalk-steps';
+
 const problemSource = 'https://live.poshenloh.com/past-contests/aime/2022I/problem/5';
 
 export function Classroom() {
@@ -5,29 +7,28 @@ export function Classroom() {
     <section className="experience-classroom" aria-labelledby="classroom-title">
       <div className="classroom-board">
         <div className="classroom-prompt">
-          <h3 id="classroom-title">Classroom</h3>
+          <h3 id="classroom-title" tabIndex={-1}>Classroom</h3>
           <p className="micro classroom-problem-label">2022 AIME I · Problem 5</p>
           <p>A straight river is 264 metres wide and flows east at 14 metres per minute. On the south bank, Melanie starts <var>D</var> metres downstream of Sherry. Melanie swims at 80 metres per minute relative to the water, and Sherry at 60.</p>
           <p>They set off at the same time and follow straight paths to a point on the north bank equally far from both starts. They reach it together. Find <var>D</var>.</p>
-          <p className="chalk-note"><var>v</var><sub>ground</sub> = <var>v</var><sub>swim</sub> + <var>v</var><sub>current</sub> <span>Choose east as positive.</span></p>
         </div>
         <figure className="classroom-diagram">
           <svg viewBox="0 0 360 202" role="img" aria-labelledby="river-diagram-title river-diagram-description">
             <title id="river-diagram-title">River crossing diagram</title>
             <desc id="river-diagram-description">Sherry starts west of Melanie, D metres apart. Their straight paths meet at P on the north bank, directly opposite the midpoint of their starts. The parallel banks are 264 metres apart and the current points east.</desc>
-            <path d="M24 33h312v105H24z" fill="var(--chalk-muted)" fillOpacity=".08" />
-            <g fill="none" stroke="var(--chalk-muted)">
+            <path d="M24 33h312v105H24z" fill="currentColor" fillOpacity=".08" />
+            <g className="classroom-river-guides" fill="none" stroke="currentColor">
               <path d="M24 33h312M24 138h312" />
               <path d="M156 33v105" strokeDasharray="3 5" />
               <path d="M315 38v95m-4-89 4-6 4 6m-8 83 4 6 4-6" />
               <path d="M168 104h97m-7-5 7 5-7 5" />
               <path d="M74 179h164m-164-5v10m164-10v10" />
             </g>
-            <g fill="none" stroke="var(--chalk)" strokeWidth="1.5">
+            <g fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M74 138 156 33l82 105" />
               <path d="m108 81 9 7m78 0 9-7" />
             </g>
-            <g fill="var(--chalk)">
+            <g fill="currentColor">
               <circle cx="74" cy="138" r="3" /><circle cx="238" cy="138" r="3" /><circle cx="156" cy="33" r="3" />
               <g fontSize="13" textAnchor="middle">
                 <text x="156" y="23">P</text>
@@ -42,6 +43,7 @@ export function Classroom() {
             </g>
           </svg>
         </figure>
+        <ChalkSteps />
         <p className="classroom-credit">Paraphrased from the Mathematical Association of America (MAA). <a className="experience-link" href={problemSource}>View the source <span aria-hidden="true">↗</span></a></p>
       </div>
       <svg className="classroom-floor" viewBox="0 219 680 95" aria-hidden="true">

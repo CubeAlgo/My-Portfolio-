@@ -1,5 +1,12 @@
+'use client';
+
 import Image from 'next/image';
-import { problemPhotographs } from '../content';
+import { useId, useRef, useState, type AnimationEvent, type ReactNode } from 'react';
+import { problemPhotographs, type PortfolioImage } from '../content';
+import { useReducedMotion } from '../hooks/use-reduced-motion';
+
+const exhibits: readonly PortfolioImage[] = problemPhotographs.filter(({ src }) => src.trim());
+type VaultState = 'closed' | 'opening' | 'room';
 const fastenerAngles = Array.from({ length: 16 }, (_, index) => index * 22.5);
 const boltAngles = [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345];
 
@@ -63,42 +70,117 @@ function SafeDoor() {
   );
 }
 
-export function ProblemVault() {
+function VaultDrawer({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="experience-vault" id="problem-vault" aria-labelledby="vault-title">
+    <details className="vault-drawer">
+      <summary>
+        <span>{title}</span>
+        <span className="vault-drawer-pull" aria-hidden="true" />
+      </summary>
+      <div className="vault-drawer-content">{children}</div>
+    </details>
+  );
+}
+
+export function ProblemVault() {
+  const [state, setState] = useState<VaultState>('closed');
+  const prefersReducedMotion = useReducedMotion();
+  const roomId = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const skip = useRef<HTMLButtonElement>(null);
+
+  function enterRoom() {
+    if (document.activeElement === skip.current) trigger.current?.focus();
+    setState('room');
+  }
+
+  function closeVault() {
+    trigger.current?.focus();
+    setState('closed');
+  }
+
+  function finishCamera(event: AnimationEvent<HTMLDivElement>) {
+    if (state === 'opening' && event.target === event.currentTarget) enterRoom();
+  }
+
+  return (
+    <section
+      className="experience-vault"
+      id="problem-vault"
+      aria-labelledby="vault-title"
+      tabIndex={-1}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && state !== 'closed') {
+          event.preventDefault();
+          closeVault();
+        }
+      }}
+    >
       <h2 id="vault-title">Problem Vault</h2>
-      <details className="vault-disclosure">
-        <summary className="vault-trigger">
-          <SafeDoor />
-          <span className="vault-action micro">
-            <span className="vault-open-label">Open vault <span aria-hidden="true">↓</span></span>
-            <span className="vault-close-label">Close vault <span aria-hidden="true">↑</span></span>
-          </span>
-        </summary>
-        <div className="vault-contents">
-          {problemPhotographs.length > 0 && (
-            <section aria-labelledby="vault-exhibits-title">
-              <h3 id="vault-exhibits-title">Original contest problems</h3>
-              <p>I write problems for OMC and OIME. These are four of my contest problems.</p>
-              <ul className="vault-exhibits" role="list">
-                {problemPhotographs.map((image) => (
-                  <li key={image.src} className="vault-exhibit">
-                    <figure>
-                      <a href={image.src} target="_blank" rel="noreferrer"><Image src={image.src} alt={image.alt} width={image.width} height={image.height} /></a>
-                      <figcaption>{image.caption}</figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            </section>
+      <div className="vault-disclosure" data-state={state}>
+        <div className="vault-controls">
+          <button
+            type="button"
+            className="vault-action"
+            ref={trigger}
+            aria-controls={roomId}
+            aria-expanded={state === 'room'}
+            onClick={() => {
+              if (state === 'closed') setState(prefersReducedMotion ? 'room' : 'opening');
+              else closeVault();
+            }}
+          >
+            {state === 'closed' ? 'Open vault' : 'Close vault'}
+          </button>
+          {state === 'opening' && (
+            <button type="button" className="vault-action" ref={skip} onClick={enterRoom}>
+              Skip animation
+            </button>
           )}
-          <div className="vault-contributions">
-            <section><h3>Setting problems</h3><p>At OCMC, I suggest alternate solutions and help decide where a problem belongs in the contest. That means considering what a student can reasonably discover under time pressure.</p><a className="experience-link" href="#ocmc">Ontario Competitive Mathematics Committee ↑</a></section>
-            <section><h3>Math at school</h3><p>Our club uses weekly problems and team rounds inspired by HMMT Guts to get members talking through approaches together.</p><a className="experience-link" href="#math-club">School Mathematics Club ↓</a></section>
-            <section><h3>Inside MCM 45</h3><p>See how a relative-velocity problem becomes a lesson about choosing a useful point of view.</p><a className="experience-link" href="#classroom-title">Leading Aces classroom ↑</a></section>
+        </div>
+        <div className="vault-scene">
+          {state !== 'room' && (
+            <div className="vault-exterior" aria-hidden="true">
+              <div className="vault-camera" onAnimationEnd={finishCamera}>
+                <SafeDoor />
+              </div>
+            </div>
+          )}
+          <div className="vault-room" id={roomId} hidden={state === 'closed'} inert={state === 'opening'}>
+            {state !== 'closed' && (
+              <div className="vault-cabinet">
+                <VaultDrawer title="Original OMC and OIME problems">
+                  <p>I write original contest problems for OMC and OIME.</p>
+                  {exhibits.length > 0 && (
+                    <ul className="vault-exhibits" role="list">
+                      {exhibits.map(({ src, alt, width, height, caption }) => (
+                        <li key={src}>
+                          <figure>
+                            <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 720px) 85vw, 40vw" />
+                            {caption && <figcaption>{caption}</figcaption>}
+                          </figure>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </VaultDrawer>
+                <VaultDrawer title="Ontario Competitive Mathematics Committee">
+                  <p>I work with eight other setters on OMC and OIME for about 300 students across Ontario schools. I review solutions and consider each problem’s difficulty, placement, and accessibility. I also contribute alternate solutions and help improve the contest structure.</p>
+                  <a className="experience-link" href="#ocmc">Problem Setter role <span aria-hidden="true">↑</span></a>
+                </VaultDrawer>
+                <VaultDrawer title="School Mathematics Club">
+                  <p>I’m one of five co-heads in a club of about 60 members. We run weekly activities, prepare for CIMC, CSMC, and COMC, discuss olympiad problems, and run team contests inspired by HMMT Guts.</p>
+                  <a className="experience-link" href="#math-club">School club role <span aria-hidden="true">↓</span></a>
+                </VaultDrawer>
+                <VaultDrawer title="Leading Aces Academy">
+                  <p>I teach MCM 45, a mock AIME class of 8–15 students.</p>
+                  <a className="experience-link" href="#classroom-title">Visit the classroom <span aria-hidden="true">↑</span></a>
+                </VaultDrawer>
+              </div>
+            )}
           </div>
         </div>
-      </details>
+      </div>
     </section>
   );
 }

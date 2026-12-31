@@ -81,7 +81,7 @@ export default function ExperiencePage() {
           <h2 id={id + '-title'}>{title}</h2>
           <div className="archive-entries">
             {entries.map((entry) => (
-              <section className="archive-entry" id={entry.id} key={entry.id} aria-labelledby={entry.id + '-title'}>
+              <section className="archive-entry" id={entry.id} key={entry.id} aria-labelledby={entry.id + '-title'} tabIndex={-1}>
                 <div className="archive-role">
                   <p className="micro">{entry.role}</p>
                   <h3 id={entry.id + '-title'}>{entry.title}</h3>
