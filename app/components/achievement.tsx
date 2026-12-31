@@ -5,7 +5,13 @@ export function Achievement() {
     <div className="achievements">
       <h4 className="micro">Achievements</h4>
       <ul className="awards">
-        {achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
+        {achievements.map(({ year, contest, result }) => (
+          <li key={contest}>
+            <span className="micro">{year}</span>
+            <strong>{contest}</strong>
+            <span className="micro">{result}</span>
+          </li>
+        ))}
       </ul>
     </div>
   );

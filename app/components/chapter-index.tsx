@@ -15,7 +15,8 @@ export function ChapterIndex() {
         <h2 className="micro" id="index-title">Index</h2>
         <span className="micro">01—04</span>
       </div>
-      {chapters.map(({ id, title, summary, topics }, index) => {
+      {chapters.map((chapter, index) => {
+        const { id, title, summary, topics } = chapter;
         const open = expanded === id;
         const headingId = `heading-${id}`;
         const detailsId = `details-${id}`;
@@ -37,6 +38,7 @@ export function ChapterIndex() {
               <ul className="topics micro">
                 {topics.map((topic) => <li key={topic}>{topic}</li>)}
               </ul>
+              {'detail' in chapter && <p className="chapter-note">{chapter.detail}</p>}
               {id === 'mathematics' && <Achievement />}
             </div>
           </article>

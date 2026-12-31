@@ -63,7 +63,7 @@ export function Artwork() {
           aria-controls={annotationId}
           onClick={() => setAnnotated(!annotated)}
         >
-          Fig. 01 · Folded planes <Icon name={annotated ? 'minus' : 'plus'} />
+          Fig. 01 · Folded planes {annotated && <Icon name="minus" />}
         </button>
         <button type="button" className="wire-toggle" aria-pressed={wireframe} onClick={() => setWireframe(!wireframe)}>
           <Icon name="layers" />
