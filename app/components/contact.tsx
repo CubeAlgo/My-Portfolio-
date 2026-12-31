@@ -26,7 +26,7 @@ export function ContactCallout() {
   return (
     <section className="contact inset" id="contact" tabIndex={-1} aria-labelledby="contact-title">
       <div className="contact-top">
-        <div><h2 id="contact-title">Contact</h2><p>Have a problem, a project, or a good book to share? I’d love to hear from you.</p></div>
+        <div><h2 id="contact-title">Contact</h2><p>Have a problem or a project to share? I’d love to hear from you.</p></div>
         <div className="closing-drawing"><FoldDrawing /></div>
         <ContactDetails />
       </div>

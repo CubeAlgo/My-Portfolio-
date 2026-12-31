@@ -8,8 +8,6 @@ import { Icon } from './ui-icon';
 const routeOrder = [
   { href: '/', title: 'Home' },
   { href: '/achievements', title: 'Achievements' },
-  { href: '/mathematics', title: 'Mathematics' },
-  { href: '/achievements/other', title: 'Other Academics & Sports' },
   { href: '/projects', title: 'Projects' },
   { href: '/experience', title: 'Experience' },
   { href: '/beyond', title: 'Beyond the Screen' },

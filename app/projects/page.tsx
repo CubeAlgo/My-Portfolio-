@@ -8,7 +8,7 @@ import './projects.css';
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: 'Software case studies for Deskly, Alarm Clock, Cubing Learning Platform and Echo.',
+  description: 'Software case studies for Deskly, Alarm Clock, and Cubing Learning Platform.',
 };
 
 const caseStudies = [
@@ -41,7 +41,7 @@ const caseStudies = [
       'A ringing alarm that keeps going until the player completes a round.',
       'A standalone mode for playing the same game without scheduling an alarm.',
     ],
-    technologies: 'The portfolio demo uses React and Web Audio. The original implementation stack is undocumented here.',
+    technologies: 'The portfolio demo uses React and Web Audio.',
     development: 'The browser demo pairs a five-second timer with a pattern game. It uses the same round in both modes so the dismissal mechanic can be tried with sound or played independently.',
   },
   {
@@ -54,18 +54,8 @@ const caseStudies = [
       'Practice solving the 3×3 and working through individual steps.',
       'Algorithm learning and speed practice are planned.',
     ],
-    technologies: 'The portfolio demo uses React, TypeScript and SVG to draw the cube and update its stickers after each turn. The platform stack is undocumented here.',
+    technologies: 'The portfolio demo uses React, TypeScript and SVG to draw the cube and update its stickers after each turn.',
     development: 'The current scope is the 3×3. The exercise here demonstrates step-by-step practice with a short scramble and three guided turns.',
-  },
-  {
-    id: 'echo',
-    title: 'Echo',
-    field: 'Team project',
-    overview: 'Echo is a team project.',
-    problem: 'The team’s problem statement has yet to be documented here.',
-    features: ['Feature details have yet to be documented here.'],
-    technologies: 'The technology stack has yet to be documented here.',
-    development: 'The development timeline and individual contributions have yet to be documented here.',
   },
 ] as const;
 
@@ -78,12 +68,7 @@ const previews: Record<(typeof caseStudies)[number]['id'], ReactNode> = {
   ),
   'alarm-clock': <AlarmDemo />,
   cubing: <CubeDemo />,
-  echo: (
-    <figure className="case-preview">
-      <ProjectDrawing kind="echo" />
-      <figcaption>Custom title artwork for Echo. A screenshot or demo has yet to be documented here.</figcaption>
-    </figure>
-  ),
+
 };
 
 export default function ProjectsPage() {

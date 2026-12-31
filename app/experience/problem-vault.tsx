@@ -1,4 +1,5 @@
-const exhibits = ['2026 OMC P22', '2026 OMC P24', 'OIME 2026 P4', 'OIME 2025 P4'];
+import Image from 'next/image';
+import { problemPhotographs } from '../content';
 const fastenerAngles = Array.from({ length: 16 }, (_, index) => index * 22.5);
 const boltAngles = [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345];
 
@@ -75,27 +76,26 @@ export function ProblemVault() {
           </span>
         </summary>
         <div className="vault-contents">
-          <section aria-labelledby="vault-exhibits-title">
-            <h3 id="vault-exhibits-title">Original contest problems</h3>
-            <p>I write problems for OMC and OIME. These exhibit spaces are reserved for the contest pages that show the problems in print.</p>
-            <ul className="vault-exhibits" role="list">
-              {exhibits.map((exhibit) => (
-                <li key={exhibit} className="vault-exhibit">
-                  <figure>
-                    <svg viewBox="0 0 160 110" aria-hidden="true">
-                      <path d="M37 9H112L128 25V101H37ZM112 9v17h16M55 43h52M55 54h37M55 66h47M55 77h24" stroke="currentColor" fill="none" />
-                    </svg>
-                    <figcaption>{exhibit}<span className="micro">Image unavailable</span></figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {problemPhotographs.length > 0 && (
+            <section aria-labelledby="vault-exhibits-title">
+              <h3 id="vault-exhibits-title">Original contest problems</h3>
+              <p>I write problems for OMC and OIME. These are four of my contest problems.</p>
+              <ul className="vault-exhibits" role="list">
+                {problemPhotographs.map((image) => (
+                  <li key={image.src} className="vault-exhibit">
+                    <figure>
+                      <a href={image.src} target="_blank" rel="noreferrer"><Image src={image.src} alt={image.alt} width={image.width} height={image.height} /></a>
+                      <figcaption>{image.caption}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <div className="vault-contributions">
             <section><h3>Setting problems</h3><p>At OCMC, I suggest alternate solutions and help decide where a problem belongs in the contest. That means considering what a student can reasonably discover under time pressure.</p><a className="experience-link" href="#ocmc">Ontario Competitive Mathematics Committee ↑</a></section>
             <section><h3>Math at school</h3><p>Our club uses weekly problems and team rounds inspired by HMMT Guts to get members talking through approaches together.</p><a className="experience-link" href="#math-club">School Mathematics Club ↓</a></section>
             <section><h3>Inside MCM 45</h3><p>See how a relative-velocity problem becomes a lesson about choosing a useful point of view.</p><a className="experience-link" href="#classroom-title">Leading Aces classroom ↑</a></section>
-            <section><h3>Other mathematical work</h3><p>This space is reserved for additional contributions and problem images.</p></section>
           </div>
         </div>
       </details>

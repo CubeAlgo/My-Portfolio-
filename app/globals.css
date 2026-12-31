@@ -53,26 +53,26 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
 .hero-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 12px;
+  gap: clamp(16px, 3vw, 48px);
   align-items: start;
   padding-block: clamp(57px, 7.3vw, 119px) 25px;
   border-top: 1px solid var(--rule);
   isolation: isolate;
 }
-.hero-type { position: relative; z-index: 1; pointer-events: none; }
+.hero-type { position: relative; z-index: 1; pointer-events: none; container-type: inline-size; }
 .hero-layout h1 {
   position: relative;
   z-index: 1;
   width: max-content;
   pointer-events: none;
-  font: 400 clamp(74px, 12.55vw, 195px)/.79 var(--serif);
+  font: 400 clamp(30px, 22.4cqw, 178px)/.79 var(--serif);
   letter-spacing: .046em;
   text-transform: uppercase;
 }
-.hero-layout h1 span { display: block; width: max-content; transform: scaleX(1.35); transform-origin: left center; }
+.hero-layout h1 span { display: block; width: max-content; transform: scaleX(1.05); transform-origin: left center; }
 .hero-layout h1 span + span {
   margin-top: .13em;
-  margin-left: .39em;
+  margin-left: .2em;
   font-kerning: none;
   --entrance-delay: 80ms;
 }
@@ -229,8 +229,6 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
   .navigation[data-open='true'] { display: grid; }
   .navigation a { font-size: clamp(9px, 2.47vw, 11px); }
   .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 34px 13px; }
-  .hero-layout h1 { font-size: clamp(42px, 16.15vw, 107px); }
-  .hero-layout h1 span + span { margin-left: .29em; }
   .descriptor { margin: 22px 0 0; font-size: clamp(14px, 3.7vw, 19px); }
   .art-stage { width: min(95%, 475px); margin-inline: auto; }
   .specimen { margin-top: 8px; }
@@ -348,3 +346,5 @@ button { color: inherit; font: inherit; cursor: pointer; border: 0; background: 
 .route-rail .micro { color: #b7c8e3; }
 .route-rail a:hover { color: #b7c8e3; }
 .route-rail .icon { width: 20px; }
+
+.branch-back { display: inline-flex; min-height: 44px; align-items: center; }

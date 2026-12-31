@@ -3,37 +3,24 @@
 import Image from 'next/image';
 import { useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 
-type GalleryFrame = { width: number; height: number; caption: string };
-export type GalleryEntry = GalleryFrame & ({ src: string; alt: string } | { src?: never; alt?: never });
+import type { PortfolioImage } from '../content';
 
-function GalleryImage({ entry, enlarged = false }: { entry: GalleryEntry; enlarged?: boolean }) {
-  const { src, alt, width, height } = entry;
-
-  if (src) {
-    return (
-      <Image
-        src={src}
-        alt={alt ?? ''}
-        width={width}
-        height={height}
-        sizes={enlarged ? '(max-width: 700px) 90vw, 880px' : '(max-width: 600px) 91vw, 42vw'}
-      />
-    );
-  }
-
+function GalleryImage({ entry, enlarged = false }: { entry: PortfolioImage; enlarged?: boolean }) {
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-      <path d={`M18 18H${width - 18}V${height - 18}H18Z M18 18 ${width - 18} ${height - 18} M${width - 18} 18 18 ${height - 18}`} />
-      <circle cx={width / 2} cy={height / 2} r="35" />
-      <path d={`M${width / 2 - 13} ${height / 2}h26 m-13 -13v26`} />
-    </svg>
+    <Image
+      src={entry.src}
+      alt={entry.alt}
+      width={entry.width}
+      height={entry.height}
+      sizes={enlarged ? '(max-width: 700px) 90vw, 880px' : '(max-width: 600px) 91vw, 42vw'}
+    />
   );
 }
 
 export function PhotoGallery({ title, description, entries, layout = 'photography' }: {
   title: string;
   description: string;
-  entries: readonly GalleryEntry[];
+  entries: readonly PortfolioImage[];
   layout?: 'photography' | 'exhibition';
 }) {
   const headingId = useId();
@@ -62,6 +49,8 @@ export function PhotoGallery({ title, description, entries, layout = 'photograph
     }
   }
 
+  if (!entries.length) return null;
+
   return (
     <section className="beyond-section" aria-labelledby={headingId}>
       <header className="beyond-section-head">
@@ -70,7 +59,7 @@ export function PhotoGallery({ title, description, entries, layout = 'photograph
       </header>
       <ul className={`beyond-photo-grid beyond-gallery-${layout}`}>
         {entries.map((entry, index) => (
-          <li key={entry.src ?? entry.caption}>
+          <li key={entry.src}>
             <figure>
               <button
                 type="button"
@@ -107,7 +96,7 @@ export function PhotoGallery({ title, description, entries, layout = 'photograph
                 <GalleryImage entry={current} enlarged />
               </div>
               <figcaption aria-live="polite">
-                <span>{current.caption || current.alt}</span>
+                <a href={current.src} target="_blank" rel="noreferrer">{current.caption} · Full-size image ↗</a>
                 <span className="micro">{active + 1} of {entries.length}</span>
               </figcaption>
             </figure>

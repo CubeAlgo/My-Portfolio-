@@ -1,26 +1,14 @@
 import type { Metadata } from 'next';
 import { Cube } from '../components/cube';
-import { PhotoGallery, type GalleryEntry } from '../components/photo-gallery';
+import { PhotoGallery } from '../components/photo-gallery';
 import { TennisGame } from '../components/tennis-game';
-import { photographs } from '../content';
+import { legoPhotographs, photographs } from '../content';
 import './beyond.css';
 
 export const metadata: Metadata = {
   title: 'Beyond the Screen',
   description: 'Photography, LEGO designs, an interactive speedcube, and a tennis rally game.',
 };
-
-const photographySlots: GalleryEntry[] = [
-  { width: 900, height: 600, caption: 'Photo 5 · Landscape slot' },
-  { width: 450, height: 600, caption: 'Photo 10 · Portrait slot' },
-  { width: 750, height: 600, caption: 'Car photography slot' },
-];
-
-const exhibitionSlots: GalleryEntry[] = [
-  { width: 920, height: 640, caption: 'Main build photo slot' },
-  { width: 440, height: 300, caption: 'Build photo slot' },
-  { width: 440, height: 300, caption: 'Detail photo slot' },
-];
 
 const interests = [
   { title: 'Biking', detail: 'Getting out on two wheels.' },
@@ -77,7 +65,7 @@ export default function BeyondPage() {
       <PhotoGallery
         title="Photography"
         description="I photograph landscapes, scenery, and cars, and try different styles as I go."
-        entries={photographs.length ? photographs : photographySlots}
+        entries={photographs}
       />
       <section className="beyond-section" aria-labelledby="cube-title">
         <header className="beyond-section-head">
@@ -88,9 +76,9 @@ export default function BeyondPage() {
       </section>
       <PhotoGallery
         title="LEGO exhibition"
-        description="A space for photos of my LEGO builds."
+        description="A closer look at my LEGO builds."
         layout="exhibition"
-        entries={exhibitionSlots}
+        entries={legoPhotographs}
       />
       <section className="beyond-section beyond-tennis" aria-labelledby="tennis-title">
         <header className="beyond-section-head">

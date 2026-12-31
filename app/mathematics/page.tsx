@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
+import { teamPhotographs } from '../content';
 import { TimelineAnchors, TimelineLink } from './timeline-link';
 import { ChapterOpening } from '../components/chapter-opening';
 import './mathematics.css';
@@ -67,7 +69,6 @@ const timeline = [
       ['Hypatia', '35/40 · Honour Roll'],
       ['ARML', '2nd overall · Team'],
     ],
-    gallery: ['2026 ARML', 'Grade 11 HMMT November'],
   },
   {
     grade: 12,
@@ -79,13 +80,13 @@ const timeline = [
       ['CSMC 2026', '53/60 · Honour Roll'],
       ['HMMT November Guts', '5th place'],
     ],
-    gallery: ['HMMT November · Grade 12'],
   },
 ];
 
 export default function MathematicsPage() {
   return (
     <article className="chapter-page math-page inset">
+      <Link className="micro branch-back" href="/achievements">← Achievements</Link>
       <ChapterOpening chapter="mathematics" />
 
       <section className="math-archive" aria-labelledby="math-highlights">
@@ -123,7 +124,7 @@ export default function MathematicsPage() {
           </nav>
         </header>
         <ol className="math-timeline-list">
-          {timeline.map(({ grade, title, description, results, gallery }) => (
+          {timeline.map(({ grade, title, description, results }) => (
             <li className="math-grade" key={grade}>
               <details id={`grade-${grade}`}>
                 <summary className="math-grade-summary">
@@ -139,16 +140,16 @@ export default function MathematicsPage() {
                       ))}
                       {grade === 10 && <div><dt>USACO</dt><dd><Link href="/achievements/other#achievement-programming">Silver division</Link></dd></div>}
                     </dl>
-                    {gallery && (
+                    {teamPhotographs[grade]?.length ? (
                       <div className="math-gallery">
-                        {gallery.map((competition) => (
-                          <figure className="math-gallery-slot" key={competition}>
-                            <figcaption><span className="micro">Team gallery</span><strong>{competition}</strong></figcaption>
-                            <p>Photo unavailable</p>
+                        {teamPhotographs[grade]?.map((image) => (
+                          <figure className="math-gallery-slot" key={image.src}>
+                            <a href={image.src} target="_blank" rel="noreferrer"><Image src={image.src} alt={image.alt} width={image.width} height={image.height} /></a>
+                            <figcaption>{image.caption}</figcaption>
                           </figure>
                         ))}
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </details>

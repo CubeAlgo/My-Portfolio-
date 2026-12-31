@@ -1,4 +1,4 @@
-export function ProjectDrawing({ kind }: { kind: 'deskly' | 'echo' | 'alarm' }) {
+export function ProjectDrawing({ kind }: { kind: 'deskly' | 'alarm' }) {
   if (kind === 'alarm') {
     return (
       <svg className="alarm-drawing" viewBox="0 0 200 122" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -12,17 +12,6 @@ export function ProjectDrawing({ kind }: { kind: 'deskly' | 'echo' | 'alarm' }) 
     );
   }
 
-  if (kind === 'echo') {
-    return (
-      <svg className="case-art" viewBox="0 0 560 328" aria-hidden="true">
-        <path d="M36 72h488M36 256h488M84 37v254m196-254v254m196-254v254" stroke="currentColor" opacity=".32" strokeDasharray="3 6" />
-        <path d="M48 72h-12v12m476-12h12v12M36 244v12h12m476-12v12h-12" stroke="currentColor" fill="none" />
-        {[23, 12, 0].map((offset) => (
-          <text key={offset} x={280 + offset} y={203 - offset} textAnchor="middle" fill={offset ? 'none' : 'currentColor'} stroke={offset ? 'currentColor' : 'none'} opacity={offset ? .35 : 1} fontFamily="var(--serif)" fontSize="132">Echo</text>
-        ))}
-      </svg>
-    );
-  }
 
   return (
     <svg className="case-art deskly-art" viewBox="0 0 560 376" role="img" aria-labelledby="deskly-plan-title">

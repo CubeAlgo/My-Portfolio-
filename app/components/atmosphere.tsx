@@ -29,8 +29,8 @@ export function Atmosphere({ sky, earth, ocean }: { sky: ReactNode; earth: React
   const water = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const descent = useScroll({ target: land, offset: ['start end', 'start .18'] }).scrollYProgress;
-  const dive = useScroll({ target: water, offset: ['start end', 'start .28'] }).scrollYProgress;
-  const landOpacity = useTransform(descent, [.05, 1], [0, 1]);
+  const dive = useScroll({ target: water, offset: ['start end', 'start .67'] }).scrollYProgress;
+  const landOpacity = useTransform(() => Math.max(0, descent.get() * (1 - dive.get())));
   const landY = useTransform(descent, [0, 1], [105, 0]);
   const skyOpacity = useTransform(descent, [.2, 1], [1, 0]);
   const skyY = useTransform(descent, [0, 1], [0, -95]);

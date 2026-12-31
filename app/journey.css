@@ -108,3 +108,7 @@
 .atmosphere-world[data-static='true'] .airport-car-1 { offset-distance: 40%; }
 .atmosphere-world[data-static='true'] .airport-car-2 { offset-distance: 67%; }
 .atmosphere-world[data-static='true'] .water-fish-far { transform: translateX(13%); }
+
+.atmosphere-world .index { background: linear-gradient(180deg, #f8f2e6e8, #e6ebead9); }
+.atmosphere-world .contact { background: linear-gradient(180deg, transparent, #153b58b3 30%, #111f37d9 100%); }
+.math-gallery-slot img, .vault-exhibit img { display: block; width: 100%; height: auto; }
