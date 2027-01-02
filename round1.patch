@@ -1,0 +1,739 @@
+diff --git a/app/experience/classroom.tsx b/app/experience/classroom.tsx
+index ca0abe5..6fe2ca9 100644
+--- a/app/experience/classroom.tsx
++++ b/app/experience/classroom.tsx
+@@ -1,60 +1,74 @@
+-const problemSource = 'https://live.poshenloh.com/past-contests/aime/2022I/problem/5';
++'use client';
++import { useEffect, useRef, useState } from 'react';
++
++const source = 'https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems/Problem_4';
++const steps = [
++  <>13! = 2<sup>10</sup> · 3<sup>5</sup> · 5<sup>2</sup> · 7 · 11 · 13</>,
++  <>13!/m is a square, so each exponent in m has the same parity as in 13!</>,
++  <>sum = (1+2<sup>2</sup>+…+2<sup>10</sup>)(3+3<sup>3</sup>+3<sup>5</sup>)(1+5<sup>2</sup>) · 7 · 11 · 13</>,
++  <>= 2 · 3<sup>2</sup> · 5 · 7<sup>3</sup> · 11 · 13<sup>4</sup></>,
++  <>a+b+c+d+e+f = 1+2+1+3+1+4 = <b>12</b></>,
++];
+ 
+ export function Classroom() {
++  const [stage, setStage] = useState<'closed' | 'opening' | 'inside'>('closed');
++  const [hint, setHint] = useState(false);
++  const [shown, setShown] = useState(0);
++  const heading = useRef<HTMLHeadingElement>(null);
++  const handle = useRef<HTMLButtonElement>(null);
++  const left = useRef(false);
++
++  useEffect(() => {
++    if (stage === 'inside') heading.current?.focus({ preventScroll: true });
++    if (stage === 'closed' && left.current) handle.current?.focus({ preventScroll: true });
++    if (stage !== 'opening') return;
++    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++    const timer = setTimeout(() => setStage('inside'), still ? 0 : 2100);
++    return () => clearTimeout(timer);
++  }, [stage]);
++
+   return (
+-    <section className="experience-classroom" aria-labelledby="classroom-title">
+-      <div className="classroom-board">
+-        <div className="classroom-prompt">
+-          <h3 id="classroom-title">Classroom</h3>
+-          <p className="micro classroom-problem-label">2022 AIME I · Problem 5</p>
+-          <p>A straight river is 264 metres wide and flows east at 14 metres per minute. On the south bank, Melanie starts <var>D</var> metres downstream of Sherry. Melanie swims at 80 metres per minute relative to the water, and Sherry at 60.</p>
+-          <p>They set off at the same time and follow straight paths to a point on the north bank equally far from both starts. They reach it together. Find <var>D</var>.</p>
+-          <p className="chalk-note"><var>v</var><sub>ground</sub> = <var>v</var><sub>swim</sub> + <var>v</var><sub>current</sub> <span>Choose east as positive.</span></p>
++    <section className="room classroom" id="leading-aces" aria-labelledby="classroom-title">
++      <header className="room-intro">
++        <div>
++          <p className="micro">Mathematics Instructor · June 2026–present</p>
++          <h2 id="classroom-title">Leading Aces Academy</h2>
++        </div>
++        <p>I teach MCM 45, a mock AIME class of 8–15 students. I sometimes lead homework classes or substitute for ME15 and ME25, and each week I check course materials for mathematical correctness. In class, I start with a direct approach, then show a more elegant method and discuss why it works.</p>
++      </header>
++      {stage !== 'inside' ? (
++        <div className={'hall ' + stage}>
++          <div className="doorway">
++            <div className="beyond-door" />
++            <div className="door">
++              <div className="door-window"><span>Leading Aces<br />Academy</span></div>
++              <div className="door-panel" />
++              <button ref={handle} className="door-handle" onClick={() => setStage('opening')} disabled={stage === 'opening'} aria-label="Turn the handle and enter the classroom"><i /></button>
++            </div>
++          </div>
++          <p className="micro hall-tip">Turn the handle</p>
++        </div>
++      ) : (
++        <div className="class-inside">
++          <div className="sunlight" aria-hidden="true" />
++          <div className="window" aria-hidden="true" />
++          <div className="board">
++            <h3 ref={heading} tabIndex={-1}>2023 AIME I · Problem 4</h3>
++            <p className="question">The sum of all positive integers <var>m</var> such that <span className="frac"><span>13!</span><span><var>m</var></span></span> is a perfect square can be written as 2<sup><var>a</var></sup> 3<sup><var>b</var></sup> 5<sup><var>c</var></sup> 7<sup><var>d</var></sup> 11<sup><var>e</var></sup> 13<sup><var>f</var></sup>, where <var>a, b, c, d, e,</var> and <var>f</var> are positive integers. Find <var>a+b+c+d+e+f</var>.</p>
++            <div aria-live="polite">
++              {hint && <p className="chalk hint">Hint: start by factoring 13!.</p>}
++              <ol>{steps.slice(0, shown).map((step, i) => <li className="chalk" key={i}>{step}</li>)}</ol>
++            </div>
++            <a href={source} target="_blank" rel="noreferrer">Problem © Mathematical Association of America · source ↗</a>
++          </div>
++          <div className="tray">
++            <button onClick={() => setHint(!hint)} aria-pressed={hint}>{hint ? 'Erase hint' : 'Hint'}</button>
++            <button onClick={() => setShown(shown === steps.length ? 0 : shown + 1)}>{shown === 0 ? 'Start the solution' : shown === steps.length ? 'Erase solution' : 'Write next line'}</button>
++            <button onClick={() => { left.current = true; setStage('closed'); }}>Leave room</button>
++          </div>
++          <div className="floor" aria-hidden="true">{[0, 1, 2].map((i) => <div className="desk" key={i}><i /></div>)}</div>
+         </div>
+-        <figure className="classroom-diagram">
+-          <svg viewBox="0 0 360 202" role="img" aria-labelledby="river-diagram-title river-diagram-description">
+-            <title id="river-diagram-title">River crossing diagram</title>
+-            <desc id="river-diagram-description">Sherry starts west of Melanie, D metres apart. Their straight paths meet at P on the north bank, directly opposite the midpoint of their starts. The parallel banks are 264 metres apart and the current points east.</desc>
+-            <path d="M24 33h312v105H24z" fill="#89b8aa" fillOpacity=".08" />
+-            <g fill="none" stroke="#90b5a0">
+-              <path d="M24 33h312M24 138h312" />
+-              <path d="M156 33v105" strokeDasharray="3 5" />
+-              <path d="M315 38v95m-4-89 4-6 4 6m-8 83 4 6 4-6" />
+-              <path d="M168 104h97m-7-5 7 5-7 5" />
+-              <path d="M74 179h164m-164-5v10m164-10v10" />
+-            </g>
+-            <g fill="none" stroke="#f6e8c1" strokeWidth="1.5">
+-              <path d="M74 138 156 33l82 105" />
+-              <path d="m108 81 9 7m78 0 9-7" />
+-            </g>
+-            <g fill="#f6e8c1">
+-              <circle cx="74" cy="138" r="3" /><circle cx="238" cy="138" r="3" /><circle cx="156" cy="33" r="3" />
+-              <g fontSize="13" textAnchor="middle">
+-                <text x="156" y="23">P</text>
+-                <text x="74" y="158">Sherry</text>
+-                <text x="238" y="158">Melanie</text>
+-                <text x="156" y="197" fontStyle="italic">D</text>
+-                <text x="284" y="79">264 m</text>
+-                <text x="218" y="123">14 m/min east</text>
+-              </g>
+-              <text x="24" y="23" fontSize="11">North bank</text>
+-              <text x="336" y="158" fontSize="11" textAnchor="end">South bank</text>
+-            </g>
+-          </svg>
+-        </figure>
+-        <p className="classroom-credit">Paraphrased from the Mathematical Association of America (MAA). <a className="experience-link" href={problemSource}>View the source <span aria-hidden="true">↗</span></a></p>
+-      </div>
+-      <svg className="classroom-floor" viewBox="0 219 680 95" aria-hidden="true">
+-        <path d="M0 219h680v95H0z" fill="#705844" />
+-        <path d="M0 227h680M90 314l126-95m-15 95 81-95m27 95 33-95m75 95-9-95m120 95-54-95m166 95-99-95M0 266h680" fill="none" stroke="#bc9e75" opacity=".42" />
+-        <g fill="#ac8960" stroke="#402e27" strokeWidth="3" strokeLinejoin="round">
+-          <path d="M28 306v-37m114 34v-34m-85 25v-44m109 41v-41M53 240h121l-26 31H18z" />
+-          <path d="M248 314v-34m129 34v-34m-96 15v-32m113 32v-32m-118-11h129l-23 32H237z" />
+-          <path d="M490 299v-40m123 40v-40m-106 22v-40m123 40v-40m-128-7h128l-9 31H482z" />
+-        </g>
+-        <path d="m71 246 49 1-13 16-53-1Zm216 12 51 1-11 17-57-1Zm245-17 48 1-4 16-53-1Z" fill="#eee5cc" stroke="#534637" strokeWidth="2" />
+-      </svg>
+-      <a className="experience-link classroom-return" href="#leading-aces"><span aria-hidden="true">↑</span> Leading Aces Academy</a>
++      )}
+     </section>
+   );
+ }
+diff --git a/app/experience/experience.css b/app/experience/experience.css
+index d7bb528..60e53fe 100644
+--- a/app/experience/experience.css
++++ b/app/experience/experience.css
+@@ -54,240 +54,4 @@
+   .experience-page .experience-archive h2 { max-width: none; }
+ }
+ 
+-.experience-page .experience-link {
+-  text-decoration: underline;
+-  text-underline-offset: .24em;
+-}
+-
+-.experience-page .experience-link:hover { text-decoration-thickness: 2px; }
+-
+-.experience-page .archive-vault-link {
+-  grid-column: 1 / -1;
+-  justify-self: start;
+-  color: var(--archive-accent);
+-}
+-
+-.experience-classroom {
+-  grid-column: 1 / -1;
+-  min-width: 0;
+-  margin-top: 12px;
+-  padding-top: clamp(14px, 3vw, 36px);
+-  background: #334d41;
+-  color: #f6edd6;
+-}
+-
+-.classroom-board {
+-  display: grid;
+-  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+-  gap: 12px clamp(18px, 4vw, 70px);
+-  align-items: center;
+-  margin-inline: clamp(10px, 4vw, 45px);
+-  padding: clamp(14px, 3vw, 30px);
+-  border: clamp(5px, .7vw, 9px) solid #ac8960;
+-  background: #203a31;
+-  box-shadow: inset 0 0 0 2px #172c25, 0 4px 0 #c09c71;
+-}
+-
+-.classroom-board h3 {
+-  font: 400 clamp(34px, 4.5vw, 56px)/1 var(--serif);
+-}
+-
+-.classroom-board p { max-width: 60ch; }
+-.classroom-board p + p { margin-top: 10px; }
+-.classroom-problem-label { margin-top: 10px; color: #b6d2b2; }
+-
+-.classroom-diagram {
+-  width: min(100%, 480px);
+-  justify-self: center;
+-  margin-block: 12px;
+-}
+-
+-.classroom-diagram svg, .classroom-floor { display: block; width: 100%; }
+-.classroom-diagram svg { font-family: var(--mono); }
+-
+-.classroom-credit {
+-  grid-column: 1 / -1;
+-  padding-top: 12px;
+-  border-top: 1px solid #6b8979;
+-  font-size: .85rem;
+-}
+-
+-.classroom-floor { margin-top: 18px; }
+-
+-.classroom-return {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 8px;
+-  min-height: 44px;
+-  margin-inline: clamp(14px, 4vw, 45px);
+-  font-size: .85rem;
+-}
+-
+-.experience-vault {
+-  grid-column: 1 / -1;
+-  padding-top: clamp(20px, 3.5vw, 48px);
+-  border-top: 1px solid var(--rule);
+-}
+-
+-.experience-page .experience-vault h2 { max-width: none; }
+-
+-.vault-disclosure { margin-top: clamp(14px, 2.5vw, 26px); }
+-
+-.vault-trigger {
+-  position: relative;
+-  display: grid;
+-  justify-items: center;
+-  overflow: clip;
+-  padding: clamp(16px, 3vw, 36px);
+-  list-style: none;
+-  cursor: pointer;
+-  background:
+-    repeating-linear-gradient(90deg, transparent 0 49px, #94a9bb16 49px 50px),
+-    repeating-linear-gradient(0deg, transparent 0 49px, #94a9bb16 49px 50px),
+-    radial-gradient(ellipse at 50% 40%, #4b5e72, #19273f 72%);
+-  color: #f1f3f5;
+-}
+-
+-.vault-trigger::-webkit-details-marker { display: none; }
+-.vault-trigger:focus-visible { outline: 2px solid #f1f3f5; outline-offset: -6px; }
+-
+-.vault-action {
+-  display: grid;
+-  place-items: center;
+-  min-height: 44px;
+-  min-width: 144px;
+-  padding-inline: 16px;
+-  border: 1px solid #aebac7;
+-  background: #19273f;
+-}
+-
+-.vault-trigger:is(:hover, :focus-visible) .vault-action { background: #314462; }
+-.vault-close-label,
+-.vault-disclosure[open] .vault-open-label { display: none; }
+-.vault-disclosure[open] .vault-close-label { display: inline; }
+-
+-.safe-stage {
+-  position: relative;
+-  width: min(100%, 512px);
+-  margin-bottom: 12px;
+-  aspect-ratio: 1.17;
+-  perspective: 1200px;
+-}
+-
+-.safe-frame,
+-.safe-chamber,
+-.safe-door {
+-  position: absolute;
+-  aspect-ratio: 1;
+-  left: 50%;
+-  top: 50%;
+-  translate: -50% -50%;
+-}
+-
+-.safe-frame {
+-  width: 79%;
+-  border-radius: 50%;
+-  border: clamp(3px, .7vw, 8px) solid #516777;
+-  box-shadow: inset 0 0 0 2px #b1bdc8, 0 0 0 1px #b1bdc8, 0 9px 24px #121c2a;
+-}
+-
+-.safe-chamber {
+-  width: 77%;
+-  border-radius: 50%;
+-  background: radial-gradient(ellipse at 58% 38%, #576a7a, #263646 61%, #121b29 79%);
+-  box-shadow: inset 8px 10px 24px #101924;
+-}
+-
+-.safe-door {
+-  width: 83%;
+-  transform-origin: 88% 50%;
+-  transform-style: preserve-3d;
+-  transition: transform 650ms cubic-bezier(.45, .05, .24, 1);
+-}
+-
+-.safe-door-edge {
+-  position: absolute;
+-  inset: 8%;
+-  transform: translateZ(-12px) rotateY(180deg);
+-  border-radius: 50%;
+-  background: linear-gradient(105deg, #293d4d, #627686 45%, #374959);
+-  border: 5px solid #a1aeb8;
+-}
+-
+-.safe-door-edge, .safe-face { backface-visibility: hidden; }
+-.safe-face { position: absolute; inset: 0; width: 100%; }
+-
+-.safe-hinge {
+-  position: absolute;
+-  left: 79%;
+-  width: 11%;
+-  height: 7%;
+-  border: 1px solid #2a3847;
+-  border-radius: 3px;
+-  background: linear-gradient(#acb8c2, #586b7a 25%, #8193a2 40%, #354655 80%);
+-  box-shadow: 1px 3px 4px #121b2980;
+-}
+-
+-.safe-hinge--upper { top: 28%; }
+-.safe-hinge--lower { bottom: 28%; }
+-
+-.safe-wheel {
+-  transform-origin: 180px 180px;
+-  transition: transform 430ms ease-in-out 950ms;
+-}
+-
+-.safe-bolt { transition: transform 300ms ease-in-out 650ms; }
+-
+-.vault-disclosure[open] .safe-wheel { transform: rotate(105deg); transition-delay: 0ms; }
+-.vault-disclosure[open] .safe-bolt { transform: translateX(-51px); transition-delay: 430ms; }
+-.vault-disclosure[open] .safe-door { transform: rotateY(98deg); transition-delay: 730ms; }
+-
+-.vault-contents {
+-  padding: clamp(16px, 3.5vw, 42px);
+-  border: 1px solid var(--rule);
+-  border-top: 0;
+-  background: #ece5d9;
+-}
+-
+-.vault-contents p { margin-top: 8px; }
+-
+-.vault-exhibits {
+-  display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+-  gap: clamp(8px, 1.8vw, 20px);
+-  padding: 0;
+-  margin-top: 20px;
+-  list-style: none;
+-}
+-
+-.vault-exhibit {
+-  display: grid;
+-  place-items: end start;
+-  min-height: 96px;
+-  padding: 12px;
+-  border: 1px solid #9a8b80;
+-  background: var(--paper);
+-  color: var(--archive-accent);
+-  font: .85rem/1.35 var(--mono);
+-}
+-
+-@media (prefers-reduced-motion: reduce) {
+-  .safe-door, .safe-wheel, .safe-bolt { transition: none; }
+-}
+-
+-.chalk-note {
+-  padding: 10px 0;
+-  color: #d3e2be;
+-  font: clamp(20px, 3vw, 29px)/1.2 var(--serif);
+-}
+-.chalk-note span { display: block; margin-top: 6px; font: 12px/1.35 var(--mono); }
+-.vault-exhibit figure { width: 100%; }
+-.vault-exhibit svg { display: block; width: min(100%, 145px); margin-inline: auto; opacity: .7; }
+-.vault-exhibit figcaption { display: grid; gap: 4px; }
+-.vault-exhibit figcaption .micro { font-size: 10px; }
+-.vault-contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 34px; margin-top: 24px; }
+-.vault-contributions section { padding-block-start: 15px; border-top: 1px solid #738798; }
+-.vault-contributions p { margin-block: 8px; }
+-@media (max-width: 720px) {
+-  .classroom-board, .vault-contributions { grid-template-columns: minmax(0, 1fr); }
+-}
++.experience-page .experience-link { text-decoration: underline; text-underline-offset: .24em; }
+diff --git a/app/experience/page.tsx b/app/experience/page.tsx
+index d382150..61688a8 100644
+--- a/app/experience/page.tsx
++++ b/app/experience/page.tsx
+@@ -3,6 +3,7 @@ import { ChapterOpening } from '../components/chapter-opening';
+ import { Classroom } from './classroom';
+ import { ProblemVault } from './problem-vault';
+ import './experience.css';
++import './rooms.css';
+ 
+ export const metadata: Metadata = {
+   title: 'Experience',
+@@ -10,26 +11,6 @@ export const metadata: Metadata = {
+ };
+ 
+ const archive = [
+-  {
+-    id: 'teaching',
+-    title: 'Teaching and problem setting',
+-    entries: [
+-      {
+-        id: 'leading-aces',
+-        title: 'Leading Aces Academy',
+-        role: 'Mathematics Instructor',
+-        period: <><time dateTime="2026-06">June 2026</time>–present</>,
+-        description: 'I teach MCM 45, a mock AIME class of 8–15 students. I sometimes lead homework classes or substitute for ME15 and ME25. Each week I check course materials for mathematical correctness. In class, I start with a direct approach, then show a more elegant method and discuss why it works.',
+-      },
+-      {
+-        id: 'ocmc',
+-        title: 'Ontario Competitive Mathematics Committee',
+-        role: 'Problem Setter',
+-        period: <><time dateTime="2026-09">Sep 2026</time>–present</>,
+-        description: 'I work with eight other setters to write original OMC and OIME problems for about 300 students across Ontario schools. I review solutions and consider each problem’s difficulty, placement, and accessibility. I also contribute alternate solutions and help improve the contest structure.',
+-      },
+-    ],
+-  },
+   {
+     id: 'clubs',
+     title: 'School clubs',
+@@ -65,8 +46,6 @@ const archive = [
+ ] as const;
+ 
+ const archiveDrawings = {
+-  'leading-aces': 'M8 11h48v30H8zM18 48h28M32 41v7M17 33l9-11 8 8 12-13m-7 0h7v7',
+-  ocmc: 'M8 48 32 9l24 39ZM16 35h32M20 48l19-27M44 48 25 21',
+   'math-club': 'M32 7 55 21v26L32 60 9 47V21ZM9 21l23 13 23-13M32 34v26m-12-32 23-14M44 28v25',
+   badminton: 'M27 39 15 52a5 5 0 0 1-7-7L21 33m6 6 28-17L38 7 21 33Zm-5-7 23-19m-19 24 24-19',
+   tennis: 'M8 12h48v39H8zM8 19h48M8 44h48M32 12v39M21 19v25m22-25v25M21 32h22M49 7a3 3 0 1 0 0 .01',
+@@ -76,6 +55,8 @@ export default function ExperiencePage() {
+   return (
+     <article className="chapter-page experience-page inset">
+       <ChapterOpening chapter="experience" />
++      <Classroom />
++      <ProblemVault />
+       {archive.map(({ id, title, entries }) => (
+         <section className="experience-archive" key={id} aria-labelledby={id + '-title'}>
+           <h2 id={id + '-title'}>{title}</h2>
+@@ -92,12 +73,9 @@ export default function ExperiencePage() {
+                 </svg>
+                 {'period' in entry && <p className="archive-period">{entry.period}</p>}
+                 <p className="archive-description">{entry.description}</p>
+-                {entry.id === 'leading-aces' && <a className="experience-link archive-vault-link" href="#classroom-title">Visit the classroom <span aria-hidden="true">↓</span></a>}
+-                {entry.id === 'ocmc' && <a className="experience-link archive-vault-link" href="#problem-vault">Explore the Problem Vault <span aria-hidden="true">↓</span></a>}
+               </section>
+             ))}
+           </div>
+-          {id === 'teaching' && <><Classroom /><ProblemVault /></>}
+         </section>
+       ))}
+     </article>
+diff --git a/app/experience/problem-vault.tsx b/app/experience/problem-vault.tsx
+index e370b8c..58814b8 100644
+--- a/app/experience/problem-vault.tsx
++++ b/app/experience/problem-vault.tsx
+@@ -1,104 +1,90 @@
+-const exhibits = ['2026 OMC P22', '2026 OMC P24', 'OIME 2026 P4', 'OIME 2025 P4'];
+-const fastenerAngles = Array.from({ length: 16 }, (_, index) => index * 22.5);
+-const boltAngles = [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345];
++'use client';
++import { useEffect, useRef, useState } from 'react';
+ 
+-function SafeDoor() {
+-  return (
+-    <div className="safe-stage" aria-hidden="true">
+-      <div className="safe-chamber" />
+-      <div className="safe-frame" />
+-      <div className="safe-hinge safe-hinge--upper" />
+-      <div className="safe-hinge safe-hinge--lower" />
+-      <div className="safe-door">
+-        <div className="safe-door-edge" />
+-        <svg className="safe-face" viewBox="0 0 360 360">
+-          <defs>
+-            <linearGradient id="experience-door-steel" x1="0" x2="1" y1="0" y2="1">
+-              <stop stopColor="#e0e6ea" />
+-              <stop offset=".23" stopColor="#8798a6" />
+-              <stop offset=".48" stopColor="#475969" />
+-              <stop offset=".75" stopColor="#b0bdc7" />
+-              <stop offset="1" stopColor="#627586" />
+-            </linearGradient>
+-            <linearGradient id="experience-door-bolt" x2="0" y2="1">
+-              <stop stopColor="#eef4f7" />
+-              <stop offset=".45" stopColor="#a4b2be" />
+-              <stop offset="1" stopColor="#354553" />
+-            </linearGradient>
+-            <pattern id="experience-brushed-steel" width="3" height="3" patternUnits="userSpaceOnUse">
+-              <path d="M0 .5h3" stroke="#f1f5f8" strokeOpacity=".15" />
+-            </pattern>
+-          </defs>
+-          <circle cx="180" cy="180" r="151" fill="#263643" stroke="#c3cdd5" strokeWidth="2" />
+-          <g fill="url(#experience-door-bolt)" stroke="#273745" strokeWidth="2">
+-            {boltAngles.map((angle) => (
+-              <g key={angle} transform={`rotate(${angle} 180 180)`}>
+-                <rect className="safe-bolt" x="317" y="173" width="41" height="14" rx="3" />
+-              </g>
+-            ))}
+-          </g>
+-          <circle cx="180" cy="180" r="144" fill="url(#experience-door-steel)" stroke="#202e39" strokeWidth="3" />
+-          <circle cx="180" cy="180" r="123" fill="none" stroke="#d3dee6" strokeOpacity=".85" strokeWidth="2" />
+-          <circle cx="180" cy="180" r="117" fill="url(#experience-brushed-steel)" stroke="#485969" />
+-          <g fill="#c6d1d9" stroke="#344653" strokeWidth="1.5">
+-            {fastenerAngles.map((angle) => <circle key={angle} cx="180" cy="46" r="3.5" transform={`rotate(${angle} 180 180)`} />)}
+-          </g>
+-          <circle cx="180" cy="180" r="82" fill="#20303b" opacity=".23" />
+-          <g className="safe-wheel">
+-            <g stroke="#283743" strokeWidth="11">
+-              <path d="M180 110v140m-61-105 122 70m0-70-122 70" />
+-              <circle cx="180" cy="180" r="69" fill="none" strokeWidth="17" />
+-            </g>
+-            <g stroke="url(#experience-door-steel)" strokeWidth="7">
+-              <path d="M180 110v140m-61-105 122 70m0-70-122 70" />
+-              <circle cx="180" cy="180" r="69" fill="none" strokeWidth="12" />
+-            </g>
+-            <circle cx="180" cy="180" r="21" fill="url(#experience-door-steel)" stroke="#273745" strokeWidth="3" />
+-            <circle cx="180" cy="180" r="6" fill="#273745" />
+-          </g>
+-        </svg>
+-      </div>
+-    </div>
+-  );
+-}
++const around = (n: number) => Array.from({ length: n }, (_, i) => (i * 360) / n);
++// Add only published, shareable problem images: { src: '/problems/name.jpg', alt: '...' }
++const published: { src: string; alt: string }[] = [];
+ 
+ export function ProblemVault() {
++  const [stage, setStage] = useState<'shut' | 'opening' | 'inside'>('shut');
++  const [contest, setContest] = useState<'OMC' | 'OIME'>('OMC');
++  const title = useRef<HTMLHeadingElement>(null);
++  const wheel = useRef<HTMLButtonElement>(null);
++  const closed = useRef(false);
++  const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++
++  useEffect(() => {
++    if (stage === 'inside') title.current?.focus({ preventScroll: true });
++    if (stage === 'shut' && closed.current) wheel.current?.focus({ preventScroll: true });
++    if (stage !== 'opening') return;
++    const timer = setTimeout(() => setStage('inside'), still() ? 0 : 3400);
++    return () => clearTimeout(timer);
++  }, [stage]);
++
+   return (
+-    <section className="experience-vault" id="problem-vault" aria-labelledby="vault-title">
+-      <h2 id="vault-title">Problem Vault</h2>
+-      <details className="vault-disclosure">
+-        <summary className="vault-trigger">
+-          <SafeDoor />
+-          <span className="vault-action micro">
+-            <span className="vault-open-label">Open vault <span aria-hidden="true">↓</span></span>
+-            <span className="vault-close-label">Close vault <span aria-hidden="true">↑</span></span>
+-          </span>
+-        </summary>
+-        <div className="vault-contents">
+-          <section aria-labelledby="vault-exhibits-title">
+-            <h3 id="vault-exhibits-title">Original contest problems</h3>
+-            <p>I write problems for OMC and OIME. These exhibit spaces are reserved for the contest pages that show the problems in print.</p>
+-            <ul className="vault-exhibits" role="list">
+-              {exhibits.map((exhibit) => (
+-                <li key={exhibit} className="vault-exhibit">
+-                  <figure>
+-                    <svg viewBox="0 0 160 110" aria-hidden="true">
+-                      <path d="M37 9H112L128 25V101H37ZM112 9v17h16M55 43h52M55 54h37M55 66h47M55 77h24" stroke="currentColor" fill="none" />
+-                    </svg>
+-                    <figcaption>{exhibit}<span className="micro">Image unavailable</span></figcaption>
+-                  </figure>
+-                </li>
+-              ))}
+-            </ul>
+-          </section>
+-          <div className="vault-contributions">
+-            <section><h3>Setting problems</h3><p>At OCMC, I suggest alternate solutions and help decide where a problem belongs in the contest. That means considering what a student can reasonably discover under time pressure.</p><a className="experience-link" href="#ocmc">Ontario Competitive Mathematics Committee ↑</a></section>
+-            <section><h3>Math at school</h3><p>Our club uses weekly problems and team rounds inspired by HMMT Guts to get members talking through approaches together.</p><a className="experience-link" href="#math-club">School Mathematics Club ↓</a></section>
+-            <section><h3>Inside MCM 45</h3><p>See how a relative-velocity problem becomes a lesson about choosing a useful point of view.</p><a className="experience-link" href="#classroom-title">Leading Aces classroom ↑</a></section>
+-            <section><h3>Other mathematical work</h3><p>This space is reserved for additional contributions and problem images.</p></section>
++    <section className="room vault" id="problem-vault" aria-labelledby="vault-title">
++      <header className="room-intro" id="ocmc">
++        <div>
++          <p className="micro">Ontario Competitive Mathematics Committee</p>
++          <h2 id="vault-title">Problem Vault</h2>
++        </div>
++      </header>
++      {stage !== 'inside' ? (
++        <div className={'strongroom ' + stage}>
++          <div className="vault-rim">
++            <div className="vault-dark" />
++            <div className="vault-door">
++              {[1, 2, 3, 4].map((i) => <div className="vault-edge" key={i} style={{ transform: `translateZ(${-7 * i}px)` }} />)}
++              <svg viewBox="0 0 400 400" aria-hidden="true">
++                <defs>
++                  <radialGradient id="steel" cx=".32" cy=".28" r=".9"><stop stopColor="#eef0f2" /><stop offset=".35" stopColor="#99a3ae" /><stop offset=".7" stopColor="#4a5461" /><stop offset="1" stopColor="#252d38" /></radialGradient>
++                  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f5dfa6" /><stop offset=".5" stopColor="#c29a4b" /><stop offset="1" stopColor="#6d5023" /></linearGradient>
++                </defs>
++                {around(12).map((a) => <g key={a} transform={`rotate(${a} 200 200)`}><rect className="bolt" x="348" y="190" width="50" height="20" rx="5" fill="url(#steel)" stroke="#1a212b" /></g>)}
++                <circle cx="200" cy="200" r="172" fill="url(#steel)" stroke="#161c25" strokeWidth="5" />
++                {[150, 142, 106, 100].map((r) => <circle key={r} cx="200" cy="200" r={r} fill="none" stroke={r % 10 ? '#1d2530' : '#d7dce1'} strokeOpacity=".7" strokeWidth="2" />)}
++                {around(24).map((a) => <circle key={a} cx="200" cy="41" r="6" fill="url(#steel)" stroke="#1a212b" transform={`rotate(${a} 200 200)`} />)}
++                <g className="spokes">
++                  {around(6).map((a) => <g key={a} transform={`rotate(${a} 200 200)`}><path d="M200 200V104" stroke="#c29a4b" strokeWidth="13" /><circle cx="200" cy="102" r="12" fill="url(#brass)" /></g>)}
++                  <circle cx="200" cy="200" r="66" fill="none" stroke="url(#brass)" strokeWidth="15" />
++                  <circle cx="200" cy="200" r="30" fill="url(#brass)" stroke="#49351a" strokeWidth="3" />
++                </g>
++              </svg>
++              <button ref={wheel} className="wheel-button" onClick={() => setStage('opening')} disabled={stage === 'opening'} aria-label="Spin the wheel and open the vault" />
++            </div>
++          </div>
++          {stage === 'shut'
++            ? <p className="micro">Spin the wheel</p>
++            : <button className="skip" onClick={() => setStage('inside')}>Skip</button>}
++        </div>
++      ) : (
++        <div className="archive-room">
++          <div className="ledger">
++            <h3 ref={title} tabIndex={-1}>My work at OCMC</h3>
++            <p>I have been a problem setter since September 2026, alongside eight other setters. We help develop contests taken by about 300 students across Ontario.</p>
++            <p>I propose problems, review solutions, discuss difficulty and placement, and suggest alternate solutions and improvements to contest structure.</p>
++          </div>
++          <div className="originals">
++            <h3>Original problems</h3>
++            <div className="envelope"><b>OMC P22</b><i aria-hidden="true">AP</i></div>
++            <div className="envelope second"><b>OMC P24</b><i aria-hidden="true">AP</i></div>
++            <div className="drawer"><span>OIME · details to be confirmed</span></div>
++          </div>
++          <div className="setting">
++            <h3>How a contest is set</h3>
++            <ol className="flow"><li>Setters propose</li><li>We review and discuss</li><li>We choose and place</li></ol>
++            <div className="switch">{(['OMC', 'OIME'] as const).map((c) => <button key={c} onClick={() => setContest(c)} aria-pressed={contest === c}>{c} · {c === 'OMC' ? 25 : 10} problems</button>)}</div>
++            <div className="slots" role="img" aria-label={contest === 'OMC' ? '25 slots, with my problems in places 22 and 24' : '10 slots'}>
++              {Array.from({ length: contest === 'OMC' ? 25 : 10 }, (_, i) => <span key={i} className={contest === 'OMC' && (i === 21 || i === 23) ? 'mine' : ''}>{i + 1}</span>)}
++            </div>
++          </div>
++          <div className="frames">
++            <h3>Problem pages</h3>
++            {published.length ? published.map((p) => <img key={p.src} src={p.src} alt={p.alt} />) : <><div>Reserved for a published problem</div></>}
+           </div>
++          <button className="skip" onClick={() => { closed.current = true; setStage('shut'); }}>Close the vault</button>
+         </div>
+-      </details>
++      )}
+     </section>
+   );
+ }
+diff --git a/app/experience/rooms.css b/app/experience/rooms.css
+new file mode 100644
+index 0000000..baa6870
+--- /dev/null
++++ b/app/experience/rooms.css
+@@ -0,0 +1,95 @@
++.room { padding-block: clamp(28px, 5vw, 64px); border-top: 1px solid var(--rule); scroll-margin-top: 70px; }
++.room h2 { font-size: clamp(36px, 5vw, 66px); }
++.room h3 { font: 400 clamp(25px, 2.6vw, 34px)/1.1 var(--serif); }
++.room button { cursor: pointer; font: inherit; }
++.room button:focus-visible, .room a:focus-visible { outline: 3px solid #c29a4b; outline-offset: 3px; }
++.room-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; margin-bottom: 24px; }
++
++.hall, .strongroom { display: grid; justify-items: center; align-content: end; gap: 14px; min-height: 560px; overflow: hidden; padding: 28px 12px 14px; perspective: 1300px; }
++.hall { color: #4a3425; background: linear-gradient(transparent 84%, #6b4a35 84% 84.6%, #a98462 84.6%), radial-gradient(ellipse at 50% 20%, #fff3d9, #d9c3a1 75%); }
++.doorway { position: relative; width: min(270px, 74vw); height: 450px; border: 14px solid #5a3b29; border-bottom: 0; box-shadow: 0 18px 30px #3a24154d; transform-style: preserve-3d; transition: transform 1.1s ease-in .9s; }
++.beyond-door { position: absolute; inset: 0; background: linear-gradient(transparent 70%, #8a6244 70%), linear-gradient(90deg, transparent 18%, #294a3d 18% 82%, transparent 82%) 0 38% / 100% 34% no-repeat, #f3dfb8; }
++.door { position: absolute; inset: 0; transform-origin: left; transition: transform 1.2s cubic-bezier(.5,0,.25,1) .35s; background: repeating-linear-gradient(90deg, #ffffff0a 0 2px, transparent 2px 11px), linear-gradient(100deg, #8b5a3a, #6d422a); box-shadow: inset 0 0 0 3px #4d2e1d; }
++.door-window { position: absolute; inset: 9% 16% auto; height: 39%; display: grid; place-items: center; border: 8px solid #4d2e1d; background: linear-gradient(125deg, #fff1cf, #e9c681 45%, #fbe8bd 55%, #d6ae68); box-shadow: inset 0 0 18px #7a542966; }
++.door-window span { padding: 8px 12px; background: #1b2340; border: 2px solid #c29a4b; color: #f7edd5; text-align: center; font: 22px/1.1 var(--serif); }
++.door-panel { position: absolute; inset: 58% 16% 7%; border: 5px solid #4d2e1d; box-shadow: inset 4px 4px 9px #2d190d80; }
++.door-handle { position: absolute; right: 4px; top: 51%; width: 58px; height: 48px; padding: 0; border: 0; background: none; }
++.door-handle i { position: absolute; right: 8px; top: 18px; width: 42px; height: 12px; border-radius: 8px; transform-origin: calc(100% - 7px); background: linear-gradient(#f8e2a6, #a57d36); box-shadow: 0 4px 6px #0007; transition: transform .35s; }
++.door-handle:hover i { transform: rotate(-10deg); }
++.opening .door-handle i { transform: rotate(-38deg); }
++.opening .door { transform: rotateY(-84deg); }
++.opening .doorway { transform: translateZ(620px) translateY(40px); }
++
++.class-inside { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(40px, .14fr) 1fr minmax(0, .14fr); padding-top: 42px; background: linear-gradient(#ead9bb, #d5bc94); color: #f4eedc; animation: enter .8s ease-out; }
++.window { margin: 20px 10px 90px 0; border: 7px solid #f8f0de; background: linear-gradient(90deg, transparent 47%, #f8f0de 47% 53%, transparent 53%), linear-gradient(transparent 49%, #f8f0de 49% 52%, transparent 52%), linear-gradient(#a9cbe0, #edf1da); box-shadow: 0 0 35px #fff8; }
++.sunlight { position: absolute; z-index: 2; pointer-events: none; inset: 0; background: linear-gradient(112deg, transparent 8%, #fff4c52e 10% 23%, transparent 38%); }
++.board { grid-column: 2; padding: clamp(16px, 3.5vw, 44px); min-height: 360px; border: 10px solid #805636; border-radius: 3px; background: radial-gradient(ellipse at 40% 30%, #345a49, #1e3a2f); box-shadow: 0 12px 22px #4a301c70, inset 0 0 28px #0008; }
++.board .question { max-width: 62ch; margin: 18px 0; font: clamp(19px, 2.1vw, 27px)/1.65 var(--serif); }
++.board sup { line-height: 0; }
++.frac { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1.15; }
++.frac span + span { border-top: 1.5px solid; }
++.board ol { padding: 0; list-style: none; }
++.board .chalk { width: fit-content; max-width: 100%; margin: 7px 0; color: #ffe9a8; font: italic clamp(18px, 1.8vw, 23px)/1.5 var(--serif); animation: write 1.4s steps(34) both; }
++.board .hint { color: #b9e1f2; }
++.board a { font-size: 12px; text-decoration: underline; color: #b9d0bd; }
++.tray { grid-column: 2; position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px; border-top: 5px solid #c79b6c; background: #805636; }
++.tray button { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 3px; background: #f7f1e1; color: #1b2340; }
++.floor { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: 7%; height: 170px; margin-top: 30px; background: repeating-linear-gradient(90deg, transparent 0 88px, #5b3a2533 88px 90px), linear-gradient(#93694a, #b58a64); }
++.desk { position: relative; width: 25%; height: 92px; margin-bottom: 14px; }
++.desk::before { content: ''; position: absolute; inset: 0 0 auto; height: 38px; background: linear-gradient(#d9ad77, #b98655); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
++.desk::after { content: ''; position: absolute; inset: 38px 5% 0; border-inline: 7px solid #4a342a; border-top: 9px solid #8a603f; }
++.desk i { position: absolute; left: 32%; top: 8px; width: 28%; height: 20px; background: #fbf7ea; transform: skewX(-9deg); }
++
++.strongroom { align-content: center; color: #e7eaf0; background: repeating-linear-gradient(0deg, #0000 0 79px, #0005 79px 82px), repeating-linear-gradient(90deg, #0000 0 129px, #0004 129px 132px), radial-gradient(ellipse at 50% 35%, #475269, #111728 75%); }
++.vault-rim { position: relative; width: min(430px, 82vw); aspect-ratio: 1; border-radius: 50%; border: 12px solid #697381; box-shadow: 0 0 0 5px #252d3b, 0 24px 45px #000a, inset 0 0 22px #000; transform-style: preserve-3d; transition: transform 1s ease-in 2.4s; }
++.vault-dark { position: absolute; inset: 3%; border-radius: 50%; background: radial-gradient(circle, #f2d99a, #8c6d3b 30%, #17150f 72%); }
++.vault-door { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.55,0,.25,1) 1.6s; }
++.vault-door svg { position: absolute; inset: 0; width: 100%; transform: translateZ(1px); }
++.vault-edge { position: absolute; inset: 6%; border-radius: 50%; background: #3b4452; border: 2px solid #8792a0; }
++.spokes { transform-origin: 200px 200px; transition: transform 1.1s cubic-bezier(.4,0,.2,1); }
++.bolt { transition: transform .4s ease-in 1.15s; }
++.wheel-button { position: absolute; inset: 30%; z-index: 2; border: 0; border-radius: 50%; background: transparent; transform: translateZ(3px); }
++.vault-door:has(.wheel-button:hover) .spokes { transform: rotate(14deg); }
++.opening .vault-door .spokes { transform: rotate(420deg); }
++.opening .bolt { transform: translateX(-36px); }
++.opening .vault-door { transform: rotateY(-108deg); }
++.opening .vault-rim { transform: translateZ(600px); }
++.skip { min-height: 44px; padding: 6px 18px; border: 1px solid currentColor; background: #1b2340; color: #f4efe4; }
++
++.archive-room { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(18px, 3vw, 36px); padding: clamp(14px, 3vw, 38px); border: 12px solid #697381; background: linear-gradient(#222b42, #131a2d); color: #f4efe4; animation: enter .8s ease-out; }
++.archive-room h3 { margin-bottom: 14px; }
++.ledger { padding: 26px 26px 26px 40px; border-radius: 3px 10px 10px 3px; border-left: 14px solid #8a3448; background: repeating-linear-gradient(transparent 0 31px, #2f4fb822 31px 32px), #f4efe4; color: #1b2340; box-shadow: 0 10px 20px #0007; }
++.ledger p { margin-bottom: 16px; line-height: 32px; }
++.envelope { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: 100px; padding: 18px 24px; background: linear-gradient(155deg, transparent 49%, #0001 50%, transparent 52%), #e6d5ae; color: #1b2340; font: 28px var(--serif); box-shadow: 0 8px 12px #0007; rotate: -1.5deg; }
++.envelope.second { margin: -8px 0 16px 20px; rotate: 2deg; }
++.envelope i { display: grid; place-items: center; width: 48px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b65a6d, #6b2335); color: #f4d7c0; font-size: 18px; }
++.drawer { padding: 22px 12px; text-align: center; border: 3px solid #596579; background: linear-gradient(#475267, #2c3548); box-shadow: inset 0 -8px 0 #1e2638; }
++.drawer span { display: inline-block; padding: 5px 10px; border: 2px solid #c29a4b; font: 12px var(--mono); }
++.setting, .frames { grid-column: 1 / -1; border-top: 1px solid #596579; padding-top: 22px; }
++.flow { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 0; list-style: none; }
++.flow li + li::before { content: '→'; margin-left: -28px; margin-right: 14px; color: #c29a4b; }
++.switch { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px; }
++.switch button { min-height: 44px; padding: 6px 16px; border: 1px solid #c29a4b; background: none; color: inherit; }
++.switch [aria-pressed="true"] { background: #c29a4b; color: #131a2d; }
++.slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 440px; }
++.slots span { display: grid; place-items: center; min-height: 38px; background: #ffffff12; font: 12px var(--mono); }
++.slots .mine { background: #8a3448; outline: 2px solid #f0d79c; }
++.frames { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; }
++.frames h3 { width: 100%; margin: 0; }
++.frames > div { display: grid; place-items: center; width: min(220px, 100%); height: 150px; padding: 18px; border: 10px solid #8c6d3b; background: #101626; text-align: center; color: #9da8bd; font: 12px var(--mono); }
++.frames img { max-width: min(320px, 100%); border: 8px solid #8c6d3b; }
++.archive-room > .skip { grid-column: 1 / -1; justify-self: center; }
++
++@keyframes enter { from { opacity: 0; transform: scale(.96); } }
++@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
++@media (max-width: 720px) {
++  .room-intro, .archive-room { grid-template-columns: minmax(0, 1fr); }
++  .class-inside { grid-template-columns: 0 minmax(0, 1fr) 0; }
++  .window { display: none; }
++  .board { padding: 16px 12px; }
++  .floor { height: 130px; }
++}
++@media (prefers-reduced-motion: reduce) {
++  .room *, .room *::before { animation: none !important; transition: none !important; }
++}
++.room h3[tabindex]:focus { outline: none; }
